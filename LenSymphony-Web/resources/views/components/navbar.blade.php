@@ -3,7 +3,7 @@
     <a href="/" class="flex items-center gap-3 group">
         <div class="relative w-9 h-9 rounded-full overflow-hidden border border-white/10 group-hover:border-purple-500 transition-colors">
             <img
-                src="{{ Vite::asset('resources/LenSymphony.png') }}"
+                src="{{ Vite::asset('resources/images/LenSymphony.png') }}"
                 alt="LenSymphony"
                 class="w-full h-full object-cover"
             >
