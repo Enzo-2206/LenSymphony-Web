@@ -11,12 +11,6 @@ class ArrangementSeeder extends Seeder
 {
     public function run(): void
     {
-        $users = User::all();
-        $partitions = Partition::all();
-
-        Arrangement::factory(10)
-            ->recycle($users)
-            ->recycle($partitions)
-            ->create();
+        Arrangement::factory(10)->create();
     }
 }

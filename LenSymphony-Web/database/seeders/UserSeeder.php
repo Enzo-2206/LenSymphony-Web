@@ -10,27 +10,6 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::factory()->create([
-            'username' => 'Jean',
-            'email' => 'Jean.Lepetit@domain.fr',
-            'role' => 'utilisateur',
-            'password' => Hash::make('GrosSecret25')
-        ]);
-
-        User::factory()->create([
-            'username' => 'Gerard',
-            'email' => 'Gerard.Getta@domain.fr',
-            'role' => 'arrangeur',
-            'password' => Hash::make('GrosSecret25')
-        ]);
-
-        User::factory()->create([
-            'username' => 'Robert',
-            'email' => 'Robert.Manitou@domain.fr',
-            'role' => 'administrateur',
-            'password' => Hash::make('GrosSecret25')
-        ]);
-
-        User::factory(7)->create();
+        User::factory(10)->create();
     }
 }

@@ -17,12 +17,12 @@ class DatabaseSeeder extends Seeder
     {
 
         $this->call([
-            ArrangementSeeder::class,
-            CommentSeeder::class,
+            UserSeeder::class,
             InstrumentSeeder::class,
             PartitionSeeder::class,
+            ArrangementSeeder::class,
             TrackSeeder::class,
-            UserSeeder::class,
+            CommentSeeder::class,
             VoteSeeder::class,
         ]);
     }

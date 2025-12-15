@@ -10,10 +10,6 @@ class PartitionSeeder extends Seeder
 {
     public function run(): void
     {
-        $users = User::all();
-
-        Partition::factory(10)
-            ->recycle($users)
-            ->create();
+        Partition::factory(10)->create();
     }
 }
