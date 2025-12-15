@@ -37,6 +37,7 @@ class User extends Authenticatable
     public function comments() { return $this->hasMany(Comment::class); }
     public function votes() { return $this->hasMany(Vote::class); }
 
+<<<<<<< HEAD
     public function isUser(): bool
     {
         return $this->role === 'utilisateur';
@@ -56,4 +57,22 @@ class User extends Authenticatable
     {
         return $this->id === $partition->user_id;
     }
+=======
+    /**
+     * Check whether the user is an administrator.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'administrator';
+    }
+
+    /**
+     * Check whether the user is an arranger.
+     */
+    public function isArrangeur(): bool
+    {
+        return $this->role === 'arranger';
+    }
+
+>>>>>>> f7d9089a36f8d5633fa7dc16141c94d72ef7d897
 }
