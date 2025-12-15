@@ -4,7 +4,7 @@
 LEBAS Enzo, MONSTERLEET Léo, HAVEZ killian
 
 ## Diagramme de classe : 
-
+```plantuml
 @startuml
 
 hide empty members
@@ -98,6 +98,8 @@ Arrangement "1" -- "0..*" Vote : Reçoit >
 Arrangement "1" -- "1..*" Piste : Contient >
 Instrument "1" -- "0..*" Piste : Joue sur >
 
+@enduml
+```
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
