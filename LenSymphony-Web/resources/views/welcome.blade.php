@@ -1,4 +1,4 @@
-<x-layout>
+<x-layout.app>
     <div class="container mx-auto px-6 py-8">
 
         <div class="text-center mb-12 mt-4">
@@ -15,20 +15,10 @@
 
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
                 @foreach($partitions as $partition)
-                    <div class="bg-[#181818] p-4 rounded-md hover:bg-[#282828] transition duration-300 group cursor-pointer">
-
-                        <div class="relative aspect-square mb-4 shadow-lg rounded-md overflow-hidden">
-                            <img src="https://picsum.photos/seed/{{ $partition->id }}/300/300"
-                                 alt="{{ $partition->title }}"
-                                 class="w-full h-full object-cover">
-                        </div>
-
-                        <h3 class="text-white font-bold truncate text-base mb-1">{{ $partition->title }}</h3>
-                        <p class="text-gray-400 text-sm truncate line-clamp-2">Par {{ $partition->composer }}</p>
-                    </div>
+                    <x-partition-card :partition="$partition" />
                 @endforeach
             </div>
         </div>
 
     </div>
-</x-layout>
+</x-layout.app>
