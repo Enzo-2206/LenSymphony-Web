@@ -1,9 +1,9 @@
 # LenSymphony-Web-C4
 
-## Membres du Groupe : 
+## Group Members: 
 LEBAS Enzo, MONSTERLEET Léo, HAVEZ killian
 
-## Diagramme de classe : 
+## Class diagram: 
 ```plantuml
 @startuml
 
@@ -97,6 +97,49 @@ User "0..*" -- "0..*" Arrangement : Vote on >
 
 @enduml
 ```
+## Data dictionary
+
+| Name of table | Field name | Data type | Constraints | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| **users** | user_id | INT | PRIMARY KEY, AUTO_INCREMENT | Unique user ID. |
+| **users** | username | VARCHAR(50) | NOT NULL, UNIQUE | Username visible on the profile. |
+| **users** | email | VARCHAR(255) | NOT NULL, UNIQUE | Login e-mail address. |
+| **users** | password | VARCHAR(255) | NOT NULL | Hash password (secure). |
+| **users** | avatar | VARCHAR(255) | NULLABLE | Path to profile picture (default if null). |
+| **users** | role | VARCHAR(50) | DEFAULT 'utilisateur' | Role: "utilisateur", "arrangeur", "administrateur". |
+| | | | | |
+| **partitions** | id | INT | PRIMARY KEY, AUTO_INCREMENT | Unique partition ID. |
+| **partitions** | user_id | INT | FOREIGN KEY, NOT NULL | The user who imported the score. |
+| **partitions** | title | VARCHAR(50) | NOT NULL | Title of the musical work. |
+| **partitions** | composer | VARCHAR(50) | NOT NULL | Name of the original composer. |
+| **partitions** | description | TEXT | NULLABLE | Optional description of the work. |
+| **partitions** | genre | VARCHAR(20) | NOT NULL | Musical genre (e.g., Jazz). |
+| **partitions** | musicxml_file | VARCHAR(255) | NOT NULL | Path to the source .xml file. |
+| **partitions** | addition_date | DATETIME | DEFAULT CURRENT_TIMESTAMP | Date the partition was added. |
+| | | | | |
+| **arrangements** | arrangement_id | INT | PRIMARY KEY, AUTO_INCREMENT | Unique arrangement ID. |
+| **arrangements** | name | VARCHAR(50) | NOT NULL | Name given to the arrangement. |
+| **arrangements** | description | TEXT | NULLABLE | Description of the arrangement. |
+| **arrangements** | audio_file | VARCHAR(255) | NULLABLE | Path to the generated .wav file. |
+| **arrangements** | date_added | DATETIME | DEFAULT CURRENT_TIMESTAMP | Date the arrangement was created. |
+| | | | | |
+| **instruments** | id | INT | PRIMARY KEY, AUTO_INCREMENT | Unique instrument ID. |
+| **instruments** | nom | VARCHAR(50) | NOT NULL | Name of the instrument (e.g., Piano). |
+| | | | | |
+| **tracks** | track_name | VARCHAR(100) | NOT NULL | Name of the track as defined in the XML. |
+| | | | | |
+| **comments** | id | INT | PRIMARY KEY, AUTO_INCREMENT | Unique comment ID. |
+| **comments** | user_id | INT | FOREIGN KEY, NOT NULL | The author of the comment. |
+| **comments** | arrangement_id | INT | FOREIGN KEY, ON DELETE CASCADE | The arrangement being commented on. |
+| **comments** | title | VARCHAR(100) | NOT NULL | Title of the comment. |
+| **comments** | content | TEXT | NOT NULL | Content of the comment. |
+| **comments** | rating | INT | NOT NULL | Rating given (e.g., 1 to 5). |
+| **comments** | publication_date | DATETIME | DEFAULT CURRENT_TIMESTAMP | Date of publication. |
+| | | | | |
+| **votes** | is_like | BOOLEAN | NOT NULL | True = Like, False = Dislike. |
+
+
+
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
