@@ -1,17 +1,20 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PartitionController;
+Route::get('/', [PartitionController::class, 'index'])->name('home');
 
-Route::get('/', function () {
-    $partitions = [
-        (object) ['id' => 1, 'title' => 'Ghostbusters', 'composer' => 'Ray Parker, Jr.', 'genre' => 'Pop'],
-        (object) ['id' => 2, 'title' => 'Take My Breath', 'composer' => 'The Weeknd', 'genre' => 'R&B'],
-        (object) ['id' => 3, 'title' => 'This is Halloween', 'composer' => 'Marilyn Manson', 'genre' => 'Rock'],
-    ];
-
-    return view('welcome', ['partitions' => $partitions]);
-});
-
+Route::get('/partitions', [PartitionController::class, 'index'])->name('partitions.index');
 Route::get('/partitions/{partition}', [PartitionController::class, 'show'])
     ->name('partitions.show');
 
+Route::middleware(['auth'])->group(function () {
+    Route::get('/partitions/create', [PartitionController::class, 'create'])->name('partitions.create');
+    Route::post('/partitions', [PartitionController::class, 'store'])->name('partitions.store');
+
+    Route::get('/partitions/{partition}/edit', [PartitionController::class, 'edit'])->name('partitions.edit');
+    Route::put('/partitions/{partition}', [PartitionController::class, 'update'])->name('partitions.update');
+
+    Route::delete('/partitions/{partition}', [PartitionController::class, 'destroy'])->name('partitions.destroy');
+});
+require __DIR__.'/auth.php';
