@@ -36,4 +36,24 @@ class User extends Authenticatable
     public function arrangements() { return $this->hasMany(Arrangement::class); }
     public function comments() { return $this->hasMany(Comment::class); }
     public function votes() { return $this->hasMany(Vote::class); }
+
+    public function isUser(): bool
+    {
+        return $this->role === 'utilisateur';
+    }
+
+    public function isArrangeur(): bool
+    {
+        return $this->role === 'arrangeur';
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'administrateur';
+    }
+
+    public function ownsPartition($partition): bool
+    {
+        return $this->id === $partition->user_id;
+    }
 }
