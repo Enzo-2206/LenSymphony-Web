@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Arrangement;
+use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,8 +18,9 @@ return new class extends Migration
             $table->string('title');
             $table->text('content');
             $table->integer('rating');
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('arrangement_id')->constrained()->onDelete('cascade');
+            $table->dateTime('publication_date')->default('CURRENT_TIMESTAMP');
+            $table->foreignIdFor(User::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Arrangement::class)->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

@@ -12,13 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('partitions', function (Blueprint $table) {
-            $table->id();
+            $table->id('partition_id');
             $table->string('title', 50);
             $table->string('composer', 50);
             $table->text('description')->nullable();
             $table->string('genre', 20);
             $table->string('musicxml_file');
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('user_id');
+            $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
             $table->timestamps();
         });
     }
