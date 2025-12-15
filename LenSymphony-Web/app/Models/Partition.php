@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Partition extends Model
 {
     use HasFactory;
-
+    protected $primaryKey = 'partition_id';
     protected $fillable = [
         'title',
         'composer',

@@ -18,9 +18,21 @@ class Arrangement extends Model
         'user_id',
     ];
 
-    public function partition() { return $this->belongsTo(Partition::class); }
-    public function user() { return $this->belongsTo(User::class); }
-    public function tracks() { return $this->hasMany(Track::class); }
-    public function comments() { return $this->hasMany(Comment::class); }
-    public function votes() { return $this->hasMany(Vote::class); }
+    public function tracks() {
+        return $this->belongsToMany(
+            Track::class,
+            'arrangement_track',
+            'arrangement_id',
+            'track_id'
+        );
+    }
+    public function votes()
+    {
+        return $this->belongsToMany(
+            Vote::class,
+            'arrangement_vote',
+            'arrangement_id',
+            'vote_id'
+        );
+    }
 }
