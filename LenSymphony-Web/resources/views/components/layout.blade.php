@@ -6,7 +6,7 @@
     <title>LenSymphony</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-black text-white flex flex-col min-h-screen font-sans antialiased">
+<body class="bg-[#121212] text-white flex flex-col min-h-screen font-sans antialiased">
 
 <x-header />
 
