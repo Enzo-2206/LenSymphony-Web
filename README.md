@@ -5,7 +5,98 @@ LEBAS Enzo, MONSTERLEET Léo, HAVEZ killian
 
 ## Diagramme de classe : 
 
+@startuml
 
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' -------------------------- '
+' LenSymphony       '
+' -------------------------- '
+
+class User {
+        +Integer user_id
+        +String username
+        +String email
+        +String password
+        +String avatar
+        +String role
+        
+        +create()
+        +update()
+        +login()
+}
+
+class Partition {
+        +Integer id
+        +String title
+        +String composer
+        +String description
+        +String genre
+        +String musicxml_file
+        +DateTime addition_date
+        +Integer user_id
+
+        +create()
+        +update()
+}
+
+class Arrangement {
+        +Integer arrangement_id
+        +String name
+        +String description
+        +String audio_file
+        +DateTime date_added
+
+        +create()
+        +update()
+}
+
+class Instrument {
+        +Integer id
+        +String nom
+}
+
+class Track {
+        +Integer id
+        +String track_name
+        +Integer arrangement_id
+        +Integer instrument_id
+}
+
+class Comment {
+        +Integer id
+        +String title
+        +String content
+        +Integer rating
+        +DateTime publication_date
+        +Integer user_id
+        +Integer arrangement_id
+
+        +create()
+        +update()
+}
+
+class Vote {
+        +Integer id
+        +Boolean is_like
+        +Integer user_id
+        +Integer arrangement_id
+}
+
+User "1" -- "0..*" Partition : Importer >
+User "1" -- "0..*" Arrangement : Crée >
+User "1" -- "0..*" Commentaire : Poste >
+User "1" -- "0..*" Vote : Donne >
+
+Partition "1" *-- "0..*" Arrangement : Possède >
+
+Arrangement "1" -- "0..*" Commentaire : Reçoit >
+Arrangement "1" -- "0..*" Vote : Reçoit >
+
+Arrangement "1" -- "1..*" Piste : Contient >
+Instrument "1" -- "0..*" Piste : Joue sur >
 
 ## Getting started
 
