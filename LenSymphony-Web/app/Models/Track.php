@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Track extends Model
 {
-    protected $table = 'tracks';
+    use HasFactory;
+
     protected $fillable = ['track_name', 'arrangement_id', 'instrument_id'];
 
     public function arrangement() { return $this->belongsTo(Arrangement::class); }
