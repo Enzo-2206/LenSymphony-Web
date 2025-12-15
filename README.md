@@ -59,10 +59,7 @@ class Instrument {
 }
 
 class Track {
-        +Integer id
         +String track_name
-        +Integer arrangement_id
-        +Integer instrument_id
 }
 
 class Comment {
@@ -79,10 +76,7 @@ class Comment {
 }
 
 class Vote {
-        +Integer id
         +Boolean is_like
-        +Integer user_id
-        +Integer arrangement_id
 }
 
 User "1" -- "0..*" Partition : Import >
@@ -95,8 +89,11 @@ Partition "1" *-- "0..*" Arrangement : Has >
 Arrangement "1" -- "0..*" Comment : Receives >
 Arrangement "1" -- "0..*" Vote : Receives >
 
-Arrangement "1" -- "1..*" Track : Contains >
-Instrument "1" -- "0..*" Track : Plays on >
+Arrangement "0..*" -- "1..*" Instrument : Associate >
+(Arrangement, Instrument) .. Track
+
+User "0..*" -- "0..*" Arrangement : Vote on >
+(User, Arrangement) .. Vote
 
 @enduml
 ```
