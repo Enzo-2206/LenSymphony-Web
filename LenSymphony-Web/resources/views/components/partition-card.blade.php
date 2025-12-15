@@ -1,4 +1,4 @@
-@props(['partition'])
+@props(['partition' => $partition])
 
 <div class="relative w-full h-full group cursor-pointer bg-gray-800 rounded-2xl overflow-hidden">
     <img src="https://picsum.photos/seed/{{ $partition->id }}/400/400"
