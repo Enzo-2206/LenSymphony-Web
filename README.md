@@ -85,18 +85,18 @@ class Vote {
         +Integer arrangement_id
 }
 
-User '1' -- '0..*' Partition: Import >
-User '1' -- '0..*' Arrangement: Create >
-User '1' -- '0..*' Comment: Post >
-User '1' -- '0..*' Vote: Give >
+User "1" -- "0..*" Partition : Import >
+User "1" -- "0..*" Arrangement : Create >
+User "1" -- "0..*" Comment : Post >
+User "1" -- "0..*" Vote : Give >
 
-Score '1' *-- '0..*' Arrangement: Has >
+Partition "1" *-- "0..*" Arrangement : Has >
 
-Arrangement '1' -- '0..*' Comment: Receives >
-Arrangement '1' -- '0..*' Vote: Receives >
+Arrangement "1" -- "0..*" Comment : Receives >
+Arrangement "1" -- "0..*" Vote : Receives >
 
-Arrangement '1' -- '1..*' Track: Contains >
-Instrument '1' -- '0..*' Track: Plays on >
+Arrangement "1" -- "1..*" Track : Contains >
+Instrument "1" -- "0..*" Track : Plays on >
 
 @enduml
 ```
