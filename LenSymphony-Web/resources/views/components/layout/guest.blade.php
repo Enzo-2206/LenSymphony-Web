@@ -7,7 +7,7 @@
 
     <title>{{ config('app.name', 'LenSymphony') }}</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite('resources/css/app.css')
 </head>
 
 <body class="font-sans bg-black text-white min-h-screen flex flex-col">
