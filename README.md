@@ -1,5 +1,10 @@
 # LenSymphony-Web-C4
 
+## Membres du Groupe : 
+LEBAS Enzo, MONSTERLEET Léo, HAVEZ killian
+
+## Diagramme de classe : 
+
 
 
 ## Getting started
