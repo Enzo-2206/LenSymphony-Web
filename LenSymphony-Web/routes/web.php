@@ -17,4 +17,4 @@ Route::middleware(['auth'])->group(function () {
 
     Route::delete('/partitions/{partition}', [PartitionController::class, 'destroy'])->name('partitions.destroy');
 });
-require __DIR__.'/auth.php';
+
