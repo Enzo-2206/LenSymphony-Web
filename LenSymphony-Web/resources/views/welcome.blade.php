@@ -10,7 +10,7 @@
 
         <div class="mb-10">
             <h2 class="text-2xl font-bold text-white mb-6 tracking-tight text-center">
-                Le plus populaire
+                Les plus populaires
             </h2>
 
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
