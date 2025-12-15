@@ -36,4 +36,21 @@ class User extends Authenticatable
     public function arrangements() { return $this->hasMany(Arrangement::class); }
     public function comments() { return $this->hasMany(Comment::class); }
     public function votes() { return $this->hasMany(Vote::class); }
+
+    /**
+     * Check whether the user is an administrator.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'administrator';
+    }
+
+    /**
+     * Check whether the user is an arranger.
+     */
+    public function isArrangeur(): bool
+    {
+        return $this->role === 'arranger';
+    }
+
 }
