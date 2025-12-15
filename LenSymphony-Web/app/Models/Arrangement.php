@@ -8,13 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class Arrangement extends Model
 {
     use HasFactory;
+    protected $primaryKey = 'arrangement_id';
 
     protected $fillable = [
         'name',
         'description',
         'audio_file',
         'partition_id',
-        'user_id'
+        'user_id',
     ];
 
     public function partition() { return $this->belongsTo(Partition::class); }
