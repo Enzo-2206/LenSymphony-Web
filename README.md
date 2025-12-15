@@ -3,7 +3,7 @@
 ## Group Members: 
 LEBAS Enzo, MONSTERLEET Léo, HAVEZ killian
 
-## Class diagram: 
+## Class diagram (Programming) : 
 ```plantuml
 @startuml
 
@@ -11,9 +11,8 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
 skinparam linetype polyline 
-skinparam nodesep 120
+skinparam nodesep 100
 skinparam ranksep 80
-
 ' -------------------------- '
 ' LenSymphony       '
 ' -------------------------- '
@@ -101,6 +100,119 @@ User "0..*" -- "0..*" Arrangement : Vote on >
 
 @enduml
 ```
+## Class diagram (Database) : 
+```plantuml
+@startuml
+
+' Configuration visuelle
+hide circle
+hide methods
+skinparam classAttributeIconSize 0
+skinparam linetype polyline
+skinparam nodesep 90
+skinparam ranksep 80
+
+' Couleurs et Style
+skinparam class {
+    BackgroundColor White
+    ArrowColor #A80036
+    BorderColor Black
+}
+
+' -------------------------- '
+' 1. LES TABLES PRINCIPALES '
+' -------------------------- '
+
+class "**users**" as users {
+    user_id : INT <<PK>>
+    ..
+    username : VARCHAR(50)
+    email : VARCHAR(255)
+    password : VARCHAR(255)
+    avatar : VARCHAR(255)
+    role : VARCHAR(50)
+}
+
+class "**partitions**" as partitions {
+    id : INT <<PK>>
+    ..
+    user_id : INT <<FK>>
+    title : VARCHAR(50)
+    composer : VARCHAR(50)
+    description : TEXT
+    genre : VARCHAR(20)
+    musicxml_file : VARCHAR(255)
+    addition_date : DATETIME
+}
+
+class "**arrangements**" as arrangements {
+    arrangement_id : INT <<PK>>
+    ..
+    partition_id : INT <<FK>>
+    user_id : INT <<FK>>
+    name : VARCHAR(50)
+    description : TEXT
+    audio_file : VARCHAR(255)
+    date_added : DATETIME
+}
+
+class "**instruments**" as instruments {
+    id : INT <<PK>>
+    ..
+    nom : VARCHAR(50)
+}
+
+class "**comments**" as comments {
+    id : INT <<PK>>
+    ..
+    user_id : INT <<FK>>
+    arrangement_id : INT <<FK>>
+    title : VARCHAR(100)
+    content : TEXT
+    rating : INT
+    publication_date : DATETIME
+}
+
+' -------------------------- '
+' 2. LES TABLES PIVOTS (Simplifiées) '
+' -------------------------- '
+
+class "**tracks**" as tracks {
+   track_name : VARCHAR(100)
+}
+
+class "**votes**" as votes {
+   is_like : BOOLEAN
+}
+
+' -------------------------- '
+' 3. LES RELATIONS '
+' -------------------------- '
+
+' Users & Partitions
+users "1" ||--o{ "0..*" partitions : "FK: user_id"
+
+' Partitions & Arrangements
+partitions "1" ||--o{ "0..*" arrangements : "FK: partition_id"
+users "1" ||--o{ "0..*" arrangements : "FK: user_id"
+
+' Commentaires
+users "1" ||--o{ "0..*" comments : "FK: user_id"
+arrangements "1" ||--o{ "0..*" comments : "FK: arrangement_id"
+
+' --- ASSOCIATIONS ---
+
+' Tracks (Lien entre Arrangement et Instrument)
+arrangements "1" ||--|{ "0..*" tracks
+instruments "1" ||--|{ "0..*" tracks
+
+' Votes (Lien entre User et Arrangement)
+users "1" ||--|{ "0..*" votes
+arrangements "1" ||--|{ "0..*" votes
+
+@enduml
+```
+
 ## Data dictionary
 
 | Name of table | Field name | Data type | Constraints | Description |
@@ -143,7 +255,6 @@ User "0..*" -- "0..*" Arrangement : Vote on >
 | **comments** | publication_date | DATETIME | DEFAULT CURRENT_TIMESTAMP | Date of publication. |
 | | | | | |
 | **votes** | is_like | BOOLEAN | NOT NULL | True = Like, False = Dislike. |
-
 
 
 ## Getting started
