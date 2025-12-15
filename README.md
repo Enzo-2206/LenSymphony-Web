@@ -1,7 +1,105 @@
 # LenSymphony-Web-C4
 
+## Membres du Groupe : 
+LEBAS Enzo, MONSTERLEET Léo, HAVEZ killian
 
+## Diagramme de classe : 
+```plantuml
+@startuml
 
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' -------------------------- '
+' LenSymphony       '
+' -------------------------- '
+
+class User {
+        +Integer user_id
+        +String username
+        +String email
+        +String password
+        +String avatar
+        +String role
+        
+        +create()
+        +update()
+        +login()
+}
+
+class Partition {
+        +Integer id
+        +String title
+        +String composer
+        +String description
+        +String genre
+        +String musicxml_file
+        +DateTime addition_date
+        +Integer user_id
+
+        +create()
+        +update()
+}
+
+class Arrangement {
+        +Integer arrangement_id
+        +String name
+        +String description
+        +String audio_file
+        +DateTime date_added
+
+        +create()
+        +update()
+}
+
+class Instrument {
+        +Integer id
+        +String nom
+}
+
+class Track {
+        +Integer id
+        +String track_name
+        +Integer arrangement_id
+        +Integer instrument_id
+}
+
+class Comment {
+        +Integer id
+        +String title
+        +String content
+        +Integer rating
+        +DateTime publication_date
+        +Integer user_id
+        +Integer arrangement_id
+
+        +create()
+        +update()
+}
+
+class Vote {
+        +Integer id
+        +Boolean is_like
+        +Integer user_id
+        +Integer arrangement_id
+}
+
+User "1" -- "0..*" Partition : Import >
+User "1" -- "0..*" Arrangement : Create >
+User "1" -- "0..*" Comment : Post >
+User "1" -- "0..*" Vote : Give >
+
+Partition "1" *-- "0..*" Arrangement : Has >
+
+Arrangement "1" -- "0..*" Comment : Receives >
+Arrangement "1" -- "0..*" Vote : Receives >
+
+Arrangement "1" -- "1..*" Track : Contains >
+Instrument "1" -- "0..*" Track : Plays on >
+
+@enduml
+```
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
