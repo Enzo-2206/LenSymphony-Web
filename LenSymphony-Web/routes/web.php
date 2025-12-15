@@ -12,3 +12,6 @@ Route::get('/', function () {
     return view('welcome', ['partitions' => $partitions]);
 });
 
+Route::get('/partitions/{partition}', [PartitionController::class, 'show'])
+    ->name('partitions.show');
+
