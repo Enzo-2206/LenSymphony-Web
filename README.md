@@ -178,6 +178,7 @@ class "**comments**" as comments {
 ' -------------------------- '
 
 class "**tracks**" as tracks {
+   ..
    track_name : VARCHAR(100)
 }
 
