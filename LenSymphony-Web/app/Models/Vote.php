@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Vote extends Model
 {
+    use HasFactory;
     protected $fillable = ['is_like'];
 
     public function user() { return $this->belongsTo(User::class); }
