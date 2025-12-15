@@ -10,6 +10,9 @@ LEBAS Enzo, MONSTERLEET Léo, HAVEZ killian
 hide empty members
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
+skinparam linetype polyline 
+skinparam nodesep 120
+skinparam ranksep 80
 
 ' -------------------------- '
 ' LenSymphony       '
