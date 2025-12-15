@@ -6,94 +6,105 @@ LEBAS Enzo, MONSTERLEET Léo, HAVEZ killian
 ## Class diagram: 
 ```plantuml
 @startuml
-
 hide empty members
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
 
-' -------------------------- '
-' LenSymphony       '
-' -------------------------- '
+' Style pour ressembler à un schéma de DB
+skinparam classBackgroundColor White
+skinparam classBorderColor Black
 
-class User {
-        +Integer user_id
-        +String username
-        +String email
-        +String password
-        +String avatar
-        +String role
-        
-        +create()
-        +update()
-        +login()
+class "users" as User {
+    +id: BIGINT <<PK>>
+    --
+    username: VARCHAR(50)
+    email: VARCHAR(255) <<Unique>>
+    password: VARCHAR(255)
+    avatar: VARCHAR(255)
+    role: ENUM('utilisateur', 'arrangeur', 'administrateur')
+    created_at: TIMESTAMP
+    updated_at: TIMESTAMP
 }
 
-class Partition {
-        +Integer id
-        +String title
-        +String composer
-        +String description
-        +String genre
-        +String musicxml_file
-        +DateTime addition_date
-        +Integer user_id
-
-        +create()
-        +update()
+class "partitions" as Partition {
+    +id: BIGINT <<PK>>
+    --
+    user_id: BIGINT <<FK>>
+    title: VARCHAR(50)
+    composer: VARCHAR(50)
+    description: TEXT
+    genre: VARCHAR(20)
+    musicxml_file: VARCHAR(255)
+    created_at: TIMESTAMP
+    updated_at: TIMESTAMP
 }
 
-class Arrangement {
-        +Integer arrangement_id
-        +String name
-        +String description
-        +String audio_file
-        +DateTime date_added
-
-        +create()
-        +update()
+class "arrangements" as Arrangement {
+    +id: BIGINT <<PK>>
+    --
+    partition_id: BIGINT <<FK>>
+    user_id: BIGINT <<FK>>
+    name: VARCHAR(50)
+    description: TEXT
+    audio_file: VARCHAR(255)
+    created_at: TIMESTAMP
+    updated_at: TIMESTAMP
 }
 
-class Instrument {
-        +Integer id
-        +String nom
+class "instruments" as Instrument {
+    +id: BIGINT <<PK>>
+    --
+    nom: VARCHAR(255)
+    created_at: TIMESTAMP
+    updated_at: TIMESTAMP
 }
 
-class Track {
-        +String track_name
+class "tracks" as Track {
+    +id: BIGINT <<PK>>
+    --
+    arrangement_id: BIGINT <<FK>>
+    instrument_id: BIGINT <<FK>>
+    track_name: VARCHAR(255)
+    created_at: TIMESTAMP
+    updated_at: TIMESTAMP
 }
 
-class Comment {
-        +Integer id
-        +String title
-        +String content
-        +Integer rating
-        +DateTime publication_date
-        +Integer user_id
-        +Integer arrangement_id
-
-        +create()
-        +update()
+class "comments" as Comment {
+    +id: BIGINT <<PK>>
+    --
+    user_id: BIGINT <<FK>>
+    arrangement_id: BIGINT <<FK>>
+    title: VARCHAR(255)
+    content: TEXT
+    rating: INTEGER
+    created_at: TIMESTAMP
+    updated_at: TIMESTAMP
 }
 
-class Vote {
-        +Boolean is_like
+class "votes" as Vote {
+    +id: BIGINT <<PK>>
+    --
+    user_id: BIGINT <<FK>>
+    arrangement_id: BIGINT <<FK>>
+    is_like: BOOLEAN
+    created_at: TIMESTAMP
+    updated_at: TIMESTAMP
 }
 
-User "1" -- "0..*" Partition : Import >
-User "1" -- "0..*" Arrangement : Create >
-User "1" -- "0..*" Comment : Post >
-User "1" -- "0..*" Vote : Give >
+' Relations (Clés étrangères)
+User "1" ||..o{ "0..*" Partition : "FK: user_id"
+Partition "1" ||..o{ "0..*" Arrangement : "FK: partition_id"
+User "1" ||..o{ "0..*" Arrangement : "FK: user_id"
 
-Partition "1" *-- "0..*" Arrangement : Has >
+' Relations pour les tables pivots / associations
+Arrangement "1" ||..o{ "1..*" Track : "FK: arrangement_id"
+Instrument "1" ||..o{ "0..*" Track : "FK: instrument_id"
 
-Arrangement "1" -- "0..*" Comment : Receives >
-Arrangement "1" -- "0..*" Vote : Receives >
+User "1" ||..o{ "0..*" Comment : "FK: user_id"
+Arrangement "1" ||..o{ "0..*" Comment : "FK: arrangement_id"
 
-Arrangement "0..*" -- "1..*" Instrument : Associate >
-(Arrangement, Instrument) .. Track
-
-User "0..*" -- "0..*" Arrangement : Vote on >
-(User, Arrangement) .. Vote
+User "1" ||..o{ "0..*" Vote : "FK: user_id"
+Arrangement "1" ||..o{ "0..*" Vote : "FK: arrangement_id"
 
 @enduml
 ```
