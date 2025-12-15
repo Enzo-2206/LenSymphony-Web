@@ -82,12 +82,10 @@ class Vote {
 User "1" -- "0..*" Partition : Import >
 User "1" -- "0..*" Arrangement : Create >
 User "1" -- "0..*" Comment : Post >
-User "1" -- "0..*" Vote : Give >
 
 Partition "1" *-- "0..*" Arrangement : Has >
 
 Arrangement "1" -- "0..*" Comment : Receives >
-Arrangement "1" -- "0..*" Vote : Receives >
 
 Arrangement "0..*" -- "1..*" Instrument : Associate >
 (Arrangement, Instrument) .. Track
