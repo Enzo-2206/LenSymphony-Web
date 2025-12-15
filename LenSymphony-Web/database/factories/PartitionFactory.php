@@ -17,12 +17,12 @@ class PartitionFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => fake()->sentence(3),
-            'composer' => fake()->name(),
-            'description' => fake()->text(200),
+            'title' => fake()->text(50),
+            'composer' => fake()->text(50),
+            'description' => fake()->text(),
             'genre' => fake()->randomElement(['Classique', 'Jazz', 'Rock', 'Pop', 'Metal']),
-            'musicxml_file' => 'partitions/demo.xml', // Fichier fictif
-            'user_id' => \App\Models\User::factory(), // Crée un user si non fourni
+            'musicxml_file' => fake()->text(255),
+            'user_id' => \App\Models\User::factory(),
         ];
     }
 }
