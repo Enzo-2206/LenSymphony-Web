@@ -10,7 +10,6 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Les comptes obligatoires (Sujet)
         User::factory()->create([
             'username' => 'Jean',
             'email' => 'Jean.Lepetit@domain.fr',

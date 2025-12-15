@@ -14,7 +14,6 @@ class TrackSeeder extends Seeder
         $arrangements = Arrangement::all();
         $instruments = Instrument::all();
 
-        // On crée 10 pistes réparties aléatoirement
         Track::factory(10)
             ->recycle($arrangements)
             ->recycle($instruments)

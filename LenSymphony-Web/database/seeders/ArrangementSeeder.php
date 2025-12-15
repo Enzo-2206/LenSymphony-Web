@@ -15,8 +15,8 @@ class ArrangementSeeder extends Seeder
         $partitions = Partition::all();
 
         Arrangement::factory(10)
-            ->recycle($users)      // Auteur de l'arrangement
-            ->recycle($partitions) // Partition liée
+            ->recycle($users)
+            ->recycle($partitions)
             ->create();
     }
 }

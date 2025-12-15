@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            // Le champ manquant qui cause l'erreur :
+
             $table->string('username', 50);
 
             $table->string('email')->unique();
@@ -21,7 +21,6 @@ return new class extends Migration
             $table->string('password');
             $table->string('avatar')->nullable();
 
-            // Le rôle (utilisateur, arrangeur, administrateur)
             $table->string('role')->default('utilisateur');
 
             $table->rememberToken();

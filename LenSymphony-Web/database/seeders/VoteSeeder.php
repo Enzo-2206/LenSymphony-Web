@@ -14,14 +14,12 @@ class VoteSeeder extends Seeder
         $users = User::all();
         $arrangements = Arrangement::all();
 
-        // Sécurité : s'il n'y a pas d'users ou d'arrangements, on arrête tout de suite
         if ($users->count() === 0 || $arrangements->count() === 0) {
             $this->command->info('Aucun utilisateur ou arrangement trouvé, passage du VoteSeeder.');
             return;
         }
 
         $count = 0;
-        // Limite de sécurité pour éviter la boucle infinie (max 100 essais)
         $attempts = 0;
 
         while ($count < 10 && $attempts < 100) {
@@ -35,11 +33,9 @@ class VoteSeeder extends Seeder
                 ]);
                 $count++;
             } catch (\Illuminate\Database\QueryException $e) {
-                // Erreur SQL (probablement doublon user_id + arrangement_id)
-                // On continue silencieusement car c'est normal avec l'unique constraint
+
                 continue;
             } catch (\Exception $e) {
-                // AUTRE ERREUR (Celle qui vous bloque) : On l'affiche et on arrête !
                 throw $e;
             }
         }
