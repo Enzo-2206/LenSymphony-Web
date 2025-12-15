@@ -32,7 +32,7 @@ class User {
 }
 
 class Partition {
-        +Integer id
+        +Integer partition_id
         +String title
         +String composer
         +String description
@@ -51,6 +51,9 @@ class Arrangement {
         +String description
         +String audio_file
         +DateTime date_added
+        +Integer user_id
+        +Integer partition_id
+
 
         +create()
         +update()
@@ -123,6 +126,8 @@ User "0..*" -- "0..*" Arrangement : Vote on >
 | **arrangements** | description | TEXT | NULLABLE | Description of the arrangement. |
 | **arrangements** | audio_file | VARCHAR(255) | NULLABLE | Path to the generated .wav file. |
 | **arrangements** | date_added | DATETIME | DEFAULT CURRENT_TIMESTAMP | Date the arrangement was created. |
+| **arrangements** | user_id | INT | FOREIGN KEY, NOT NULL | The author of the arrangements. |
+| **arrangements** | partition_id | INT | FOREIGN KEY, NOT NULL | The partition in the arrangements. |
 | | | | | |
 | **instruments** | id | INT | PRIMARY KEY, AUTO_INCREMENT | Unique instrument ID. |
 | **instruments** | nom | VARCHAR(50) | NOT NULL | Name of the instrument (e.g., Piano). |
