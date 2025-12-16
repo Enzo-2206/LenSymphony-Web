@@ -9,7 +9,7 @@ class Track extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['track_name', 'arrangement_id', 'instrument_id'];
+    protected $fillable = ['track_name'];
 
     public function arrangement() { return $this->belongsTo(Arrangement::class); }
     public function instrument() { return $this->belongsTo(Instrument::class); }

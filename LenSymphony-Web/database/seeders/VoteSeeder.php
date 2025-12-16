@@ -28,8 +28,6 @@ class VoteSeeder extends Seeder
             try {
                 Vote::create([
                     'is_like' => rand(0, 1) == 1,
-                    'user_id' => $users->random()->id,
-                    'arrangement_id' => $arrangements->random()->id,
                 ]);
                 $count++;
             } catch (\Illuminate\Database\QueryException $e) {

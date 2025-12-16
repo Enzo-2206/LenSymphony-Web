@@ -13,7 +13,7 @@ return new class extends Migration
     {
         // database/migrations/xxxx_xx_xx_create_instruments_table.php
         Schema::create('instruments', function (Blueprint $table) {
-            $table->id();
+            $table->id('instrument_id');
             $table->string('nom');
             $table->timestamps();
         });
