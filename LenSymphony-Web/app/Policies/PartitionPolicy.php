@@ -13,7 +13,7 @@ class PartitionPolicy
      */
     public function viewAny(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -53,14 +53,9 @@ class PartitionPolicy
      */
     public function delete(User $user, Partition $partition): bool
     {
-        if ($user->isAdmin()) {
-            return true;
-        }
+        $isAuthorized = ($user->role === 'administrator') || ($user->role === 'arranger' && $user->id === $partition->user_id);
+        $hasNoArrangements = $partition->arrangements()->doesntExist();
 
-        if ($user->isArrangeur()) {
-            return $user->id === $partition->user_id;
-        }
-
-        return false;
+        return  $isAuthorized && $hasNoArrangements;
     }
 }
