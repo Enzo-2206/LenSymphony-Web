@@ -7,8 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
-
-Route::get('/', [PartitionController::class, 'index'])->name('home');
+Route::get('/', [PartitionController::class, 'home'])->name('home');
 Route::get('/partitions', [PartitionController::class, 'index'])->name('partitions.index');
 
 Route::view('/about', 'about')->name('about');
