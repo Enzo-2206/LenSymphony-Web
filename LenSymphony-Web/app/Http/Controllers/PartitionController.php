@@ -81,7 +81,10 @@ class PartitionController extends Controller
      */
     public function show(Partition $partition)
     {
-        $partition->load('arrangements');
+        $partition->load(['arrangements.user']);
+
+        $partition->loadCount('arrangements');
+
         return view('partitions.show', compact('partition'));
     }
 
