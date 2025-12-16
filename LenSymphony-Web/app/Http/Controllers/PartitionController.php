@@ -30,7 +30,7 @@ class PartitionController extends Controller
         if ($request->filled('genre')) {
             $query->where('genre', $request->genre);
         }
-        $partitions=Partition::all();
+        $partitions = $query->paginate(8)->withQueryString();
         $genres = Partition::select('genre')->distinct()->pluck('genre');
         return view('partitions.index', compact('partitions'));
     }
