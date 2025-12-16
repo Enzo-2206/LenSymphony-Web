@@ -11,6 +11,7 @@
         </a>
     </p>
 
+    {{-- Affichage des erreurs globales --}}
     @if ($errors->any())
         <div class="bg-red-900/50 border border-red-500 text-red-200 px-4 py-3 rounded mb-6 text-sm">
             <ul class="list-disc ml-6">
@@ -21,39 +22,56 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('register') }}" class="space-y-4">
+    <form method="POST" action="/register" class="space-y-4">
         @csrf
 
-        <div class="grid grid-cols-2 gap-4">
-            <div>
-                <label class="font-semibold text-gray-300 text-sm">Nom :</label>
-                <input type="text" name="name" value="{{ old('name') }}" required
-                       class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 focus:ring focus:ring-green-500/20 text-white placeholder-gray-500 transition">
-            </div>
-
-            <div>
-                <label class="font-semibold text-gray-300 text-sm">Prénom :</label>
-                <input type="text" name="firstname" value="{{ old('firstname') }}" required
-                       class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 focus:ring focus:ring-green-500/20 text-white placeholder-gray-500 transition">
-            </div>
+        <div>
+            <label class="font-semibold text-gray-300 text-sm">Nom d'utilisateur :</label>
+            <input
+                type="text"
+                name="username"
+                value="{{ old('username') }}"
+                required
+                placeholder="Votre pseudo"
+                class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 focus:ring focus:ring-purple-500/20 text-white placeholder-gray-500 transition"
+            >
+            @error('username')
+            <span class="text-red-400 text-xs mt-1">{{ $message }}</span>
+            @enderror
         </div>
 
         <div>
             <label class="font-semibold text-gray-300 text-sm">Adresse mail :</label>
-            <input type="email" name="email" value="{{ old('email') }}" required
-                   class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 focus:ring focus:ring-green-500/20 text-white placeholder-gray-500 transition">
+            <input
+                type="email"
+                name="email"
+                value="{{ old('email') }}"
+                required
+                placeholder="nom@exemple.com"
+                class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 focus:ring focus:ring-purple-500/20 text-white placeholder-gray-500 transition"
+            >
         </div>
 
         <div>
             <label class="font-semibold text-gray-300 text-sm">Mot de passe :</label>
-            <input type="password" name="password" required
-                   class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 focus:ring focus:ring-green-500/20 text-white placeholder-gray-500 transition">
+            <input
+                type="password"
+                name="password"
+                required
+                placeholder="••••••••"
+                class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 focus:ring focus:ring-purple-500/20 text-white placeholder-gray-500 transition"
+            >
         </div>
 
         <div>
             <label class="font-semibold text-gray-300 text-sm">Confirmez le mot de passe :</label>
-            <input type="password" name="password_confirmation" required
-                   class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 focus:ring focus:ring-green-500/20 text-white placeholder-gray-500 transition">
+            <input
+                type="password"
+                name="password_confirmation"
+                required
+                placeholder="••••••••"
+                class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 focus:ring focus:ring-purple-500/20 text-white placeholder-gray-500 transition"
+            >
         </div>
 
         <button type="submit"
