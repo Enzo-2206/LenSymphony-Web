@@ -37,7 +37,7 @@ class User extends Authenticatable
         ];
     }
 
-    public function partitions() { return $this->hasMany(Partition::class); }
+    public function partitions() { return $this->hasMany(Partition::class,'user_id'); }
     public function arrangements() { return $this->hasMany(Arrangement::class); }
     public function comments() { return $this->hasMany(Comment::class); }
     public function votes() { return $this->hasMany(Vote::class); }
