@@ -1,6 +1,21 @@
 <x-layout.app>
     <div class="container mx-auto px-6 py-12">
 
+        {{-- GESTION DES MESSAGES FLASH (Important pour le feedback modification fichier) --}}
+        @if(session('alert.warning'))
+            <div class="mb-6 bg-yellow-900/50 border border-yellow-500 text-yellow-200 px-4 py-3 rounded-lg flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                {{ session('alert.warning') }}
+            </div>
+        @endif
+        @if(session('alert.success'))
+            <div class="mb-6 bg-green-900/50 border border-green-500 text-green-200 px-4 py-3 rounded-lg flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                {{ session('alert.success') }}
+            </div>
+        @endif
+
+        {{-- INFO PARTITION --}}
         <div class="bg-[#181818] rounded-2xl p-8 border border-white/10 shadow-2xl flex flex-col md:flex-row gap-8 mb-12">
 
             <div class="flex-grow flex flex-col justify-center">
@@ -31,8 +46,11 @@
                     </div>
                 </div>
 
-                @if(auth()->check() && $partition->arrangements_count === 0)
-                    <div class="flex gap-4 border-t border-white/10 pt-6">
+                {{-- ZONE D'ACTIONS (Modifier / Supprimer) --}}
+                @auth
+                    <div class="flex flex-wrap gap-4 border-t border-white/10 pt-6">
+
+                        {{-- 1. BOUTON MODIFIER (Toujours visible si on a les droits) --}}
                         @can('update', $partition)
                             <a href="{{ route('partitions.edit', $partition) }}" class="px-5 py-2 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition font-medium text-sm flex items-center gap-2">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
@@ -40,25 +58,40 @@
                             </a>
                         @endcan
 
+                        {{-- 2. BOUTON SUPPRIMER (Conditionnel) --}}
                         @can('delete', $partition)
-                            <form action="{{ route('partitions.destroy', $partition) }}" method="POST" onsubmit="return confirm('Attention : Action irréversible. Confirmer ?');">
-                                @csrf @method('DELETE')
-                                <button type="submit" class="px-5 py-2 rounded-lg bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white transition font-medium text-sm flex items-center gap-2">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                    Supprimer
-                                </button>
-                            </form>
+                            @if($partition->arrangements_count === 0)
+                                {{-- Cas : Pas d'arrangements -> Suppression autorisée --}}
+                                <form action="{{ route('partitions.destroy', $partition) }}" method="POST" onsubmit="return confirm('Attention : Action irréversible. Confirmer ?');">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="px-5 py-2 rounded-lg bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white transition font-medium text-sm flex items-center gap-2">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                        Supprimer
+                                    </button>
+                                </form>
+                            @else
+                                {{-- Cas : Arrangements existants -> Suppression bloquée (Cadenas) --}}
+                                <div class="px-5 py-2 rounded-lg bg-yellow-500/10 text-yellow-600 border border-yellow-500/20 text-xs font-semibold flex items-center gap-2 cursor-not-allowed opacity-75" title="Suppression impossible car des arrangements sont liés à cette partition">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                    Suppression bloquée
+                                </div>
+                            @endif
                         @endcan
+
                     </div>
-                @elseif(auth()->check() && $partition->arrangements_count > 0 && (Auth::user()->can('update', $partition) || Auth::user()->can('delete', $partition)))
-                    <div class="mt-4 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg text-yellow-500 text-sm flex items-start gap-2">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <p>Cette partition possède des arrangements. Elle ne peut être ni modifiée ni supprimée tant que des arrangements y sont liés.</p>
-                    </div>
-                @endif
+
+                    {{-- Note explicative discrète si arrangements présents --}}
+                    @if($partition->arrangements_count > 0 && Auth::user()->can('update', $partition))
+                        <p class="mt-3 text-xs text-gray-500 italic">
+                            Note : Modifier le fichier de cette partition supprimera automatiquement les arrangements ci-dessous.
+                        </p>
+                    @endif
+                @endauth
+
             </div>
         </div>
 
+        {{-- SECTION ARRANGEMENTS --}}
         <div class="mb-8 flex items-end justify-between">
             <h2 class="text-3xl font-bold text-white tracking-tight flex items-center gap-3">
                 <span class="text-purple-500"></span> Arrangements
