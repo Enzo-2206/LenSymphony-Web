@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string('name',50);
             $table->string('description',500)->nullable();
             $table->string('audio_file')->nullable();
-            $table->foreignIdFor(Partition::class)->constrained()->onDelete('cascade');
-            $table->foreignIdFor(User::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Partition::class, 'partition_id')->constrained('partitions', 'partition_id')->onDelete('cascade');
+            $table->foreignIdFor(User::class, 'user_id')->constrained('users','user_id')->onDelete('cascade');
             $table->timestamps();
         });
     }

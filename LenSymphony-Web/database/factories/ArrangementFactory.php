@@ -16,14 +16,16 @@ class ArrangementFactory extends Factory
      *
      * @return array<string, mixed>
      */
+
+
     public function definition(): array
     {
         return [
             'name' => 'Arrangement ' . fake()->text(50),
             'description' => fake()->text(),
             'audio_file' => fake()->text(255),
-            'user_id' => User::factory(),
             'partition_id' => Partition::factory(),
+            'user_id' => User::factory(),
         ];
     }
 }

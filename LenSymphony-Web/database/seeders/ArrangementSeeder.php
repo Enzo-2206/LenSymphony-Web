@@ -11,6 +11,20 @@ class ArrangementSeeder extends Seeder
 {
     public function run(): void
     {
-        Arrangement::factory(10)->create();
+        $users = User::all();
+        $partitions = Partition::all();
+
+        if ($users->isEmpty()) {
+            $users = User::factory(10)->create();
+        }
+
+        if ($partitions->isEmpty()) {
+            $partitions = Partition::factory(10)->create();
+        }
+
+        Arrangement::factory(10)
+            ->recycle($users)
+            ->recycle($partitions)
+            ->create();
     }
 }
