@@ -7,14 +7,31 @@ use App\Models\Partition;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 class PartitionController extends Controller
 {
+    use AuthorizesRequests;
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $partitions = Partition::latest()->paginate(10);
+        //Will be used to display the number of associated arrangements
+        $query = Partition::withCount('arrangements')->latest();
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('composer', 'like', "%{$search}%");
+            });
+        }
+
+        //Filter by Genre
+        if ($request->filled('genre')) {
+            $query->where('genre', $request->genre);
+        }
+        $partitions = $query->paginate(8)->withQueryString();
+        $genres = Partition::select('genre')->distinct()->pluck('genre');
         return view('partitions.index', compact('partitions'));
     }
 
@@ -23,6 +40,7 @@ class PartitionController extends Controller
      */
     public function create()
     {
+        $this->authorize('create', Partition::class);
         return view('partitions.create');
     }
 
@@ -31,12 +49,13 @@ class PartitionController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorize('create', Partition::class);
         $validated = $request->validate([
             'title'         => 'required|string|max:50',
             'composer'      => 'required|string|max:50',
             'genre'         => 'required|string|max:20',
-            'description'   => 'nullable|string', // Peut être vide
-            'musicxml_file' => 'required|file|mimes:xml,musicxml,txt|max:10240', // Max 10Mo
+            'description'   => 'nullable|string',
+            'musicxml_file' => 'required|file|mimes:xml,musicxml,txt|max:10240',
         ]);
         if ($request->hasFile('musicxml_file')) {
             $path = $request->file('musicxml_file')->store('partitions', 'public');
@@ -53,6 +72,7 @@ class PartitionController extends Controller
      */
     public function show(Partition $partition)
     {
+        $partition->load('arrangements');
         return view('partitions.show', compact('partition'));
     }
 
@@ -61,10 +81,7 @@ class PartitionController extends Controller
      */
     public function edit(Partition $partition)
     {
-        // Security: We verify that the user is indeed the owner.
-        if (Auth::id() !== $partition->user_id) {
-            abort(403, 'Action non autorisée.');
-        }
+        $this->authorize('update', $partition);
 
         return view('partitions.edit', compact('partition'));
     }
@@ -74,9 +91,7 @@ class PartitionController extends Controller
      */
     public function update(Request $request, Partition $partition)
     {
-        if (Auth::id() !== $partition->user_id) {
-            abort(403);
-        }
+        $this->authorize('update', $partition);
         $validated = $request->validate([
             'title'         => 'required|string|max:50',
             'composer'      => 'required|string|max:50',
@@ -106,9 +121,7 @@ class PartitionController extends Controller
      */
     public function destroy(Partition $partition)
     {
-        if (Auth::id() !== $partition->user_id) {
-            abort(403);
-        }
+        $this->authorize('delete', $partition);
 
 
         if ($partition->musicxml_file) {

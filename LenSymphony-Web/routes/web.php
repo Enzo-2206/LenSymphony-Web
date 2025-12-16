@@ -1,12 +1,12 @@
 <?php
 
+use App\Http\Controllers\Auth\ProfilController;
+use App\Http\Controllers\PartitionController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
-use App\Http\Controllers\PartitionController;
-use App\Http\Controllers\Auth\ProfilController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\NewPasswordController;
 
