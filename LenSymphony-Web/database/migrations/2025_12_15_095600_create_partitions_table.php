@@ -14,12 +14,15 @@ return new class extends Migration
     {
         Schema::create('partitions', function (Blueprint $table) {
             $table->id('partition_id');
+
             $table->string('title', 50);
             $table->string('composer', 50);
             $table->text('description')->nullable();
             $table->string('genre', 20);
             $table->string('musicxml_file');
-            $table->foreignIdFor(User::class, 'user_id')->constrained('users','user_id')->onDelete('cascade');
+
+            $table->foreignId('user_id')->constrained('users', 'user_id')->onDelete('cascade');
+
             $table->timestamps();
         });
     }

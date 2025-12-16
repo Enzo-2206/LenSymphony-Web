@@ -13,25 +13,28 @@
 
 <body class="font-sans bg-black text-white min-h-screen flex flex-col">
 
-{{-- Conteneur principal --}}
 <div class="flex-grow flex items-center justify-center px-4 relative z-10">
 
-    {{-- Carte centrale (Style Sombre pour LenSymphony) --}}
+
     <div class="w-full max-w-md bg-[#181818] border border-white/10 text-white p-8 rounded-xl shadow-2xl mt-10">
 
-        {{-- Logo ou Titre au dessus --}}
+
         <div class="text-center mb-6">
             <span class="text-2xl font-bold tracking-tight">LenSymphony</span>
         </div>
 
-        {{-- Le contenu dynamique --}}
         {{ $slot }}
 
     </div>
-    <div class="mt-8 text-center text-gray-500 text-xs">
-        <p>&copy; {{ date('Y') }} LenSymphony.</p>
-    </div>
+
 </div>
 
+<footer class="w-full border-t border-white/10 bg-[#121212] py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <p class="text-gray-500 text-sm">
+            &copy; {{ date('Y') }} LenSymphony. Tous droits réservés.
+        </p>
+    </div>
+</footer>
 </body>
 </html>

@@ -1,66 +1,94 @@
-@extends('welcome')
+<x-layout.app>
+    <div class="max-w-3xl mx-auto w-full space-y-8 pb-12">
 
-@section('title', 'Modifier mon profil')
+        <h1 class="text-3xl font-bold text-white mb-8">Paramètres du compte</h1>
 
-@section('content')
-    <div class="max-w-md mx-auto mt-10 bg-white p-8 rounded-lg shadow-md text-black">
-        <h2 class="text-2xl font-bold mb-6 text-center">Modifier mon profil</h2>
-
-        <!-- Formulaire informations générales -->
-        <form method="POST" action="{{ route('profil.update') }}">
-            @csrf
-            @method('PUT')
-
-            <div class="mb-4">
-                <label class="block font-medium mb-2">Nom</label>
-                <input type="text" name="name" value="{{ old('name', $user->name) }}" class="w-full px-4 py-2 border rounded-lg text-black">
-                @error('name') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+        @if ($errors->any())
+            <div class="bg-red-900/50 border border-red-500 text-red-200 px-4 py-3 rounded mb-6 text-sm">
+                <ul class="list-disc ml-6">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
+        @endif
 
-            <div class="mb-4">
-                <label class="block font-medium mb-2">Prénom</label>
-                <input type="text" name="firstname" value="{{ old('firstname', $user->firstname) }}" class="w-full px-4 py-2 border rounded-lg text-black">
-                @error('firstname') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
-            </div>
+        <div class="bg-[#181818] border border-white/10 p-8 rounded-2xl shadow-xl">
+            <h2 class="text-xl font-bold text-purple-400 mb-6 border-b border-gray-800 pb-2">Informations personnelles</h2>
 
-            <div class="mb-4">
-                <label class="block font-medium mb-2">Email</label>
-                <input type="email" name="email" value="{{ old('email', $user->email) }}" class="w-full px-4 py-2 border rounded-lg text-black">
-                @error('email') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
-            </div>
+            <form action="{{ route('profil.update-info') }}" method="POST" class="space-y-6">
+                @csrf
+                @method('PUT')
 
-            <button type="submit" class="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition duration-200">
-                Mettre à jour mon profil
-            </button>
-        </form>
+                <div>
+                    <label class="block text-gray-300 text-sm font-semibold mb-2">Nom / Pseudo</label>
+                    <input type="text" name="name" value="{{ old('name', $user->username ?? $user->name) }}"
+                           class="w-full bg-[#282828] border border-gray-700 rounded-lg p-3 text-white focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none transition">
+                </div>
 
-        <!-- Formulaire changement de mot de passe -->
-        <form method="POST" action="{{ route('profil.updatePassword') }}" class="mt-6">
-            @csrf
-            @method('PUT')
+                <div>
+                    <label class="block text-gray-300 text-sm font-semibold mb-2">Adresse Email</label>
+                    <input type="email" name="email" value="{{ old('email', $user->email) }}"
+                           class="w-full bg-[#282828] border border-gray-700 rounded-lg p-3 text-white focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none transition">
+                </div>
 
-            <h3 class="text-xl font-semibold mb-4">Changer le mot de passe</h3>
+                <button type="submit" class="bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 px-6 rounded-lg transition">
+                    Enregistrer les modifications
+                </button>
+            </form>
+        </div>
 
-            <div class="mb-4">
-                <label class="block font-medium mb-2">Mot de passe actuel</label>
-                <input type="password" name="current_password" class="w-full px-4 py-2 border rounded-lg text-black" required>
-                @error('current_password') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
-            </div>
+        <div class="bg-[#181818] border border-white/10 p-8 rounded-2xl shadow-xl">
+            <h2 class="text-xl font-bold text-purple-400 mb-6 border-b border-gray-800 pb-2">Changer de mot de passe</h2>
 
-            <div class="mb-4">
-                <label class="block font-medium mb-2">Nouveau mot de passe</label>
-                <input type="password" name="password" class="w-full px-4 py-2 border rounded-lg text-black" required>
-                @error('password') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
-            </div>
+            <form action="{{ route('profil.update-password') }}" method="POST" class="space-y-6">
+                @csrf
+                @method('PUT')
 
-            <div class="mb-6">
-                <label class="block font-medium mb-2">Confirmer le mot de passe</label>
-                <input type="password" name="password_confirmation" class="w-full px-4 py-2 border rounded-lg text-black" required>
-            </div>
+                <div>
+                    <label class="block text-gray-300 text-sm font-semibold mb-2">Mot de passe actuel</label>
+                    <input type="password" name="current_password" required
+                           class="w-full bg-[#282828] border border-gray-700 rounded-lg p-3 text-white focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none transition">
+                </div>
 
-            <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition duration-200">
-                Mettre à jour le mot de passe
-            </button>
-        </form>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-300 text-sm font-semibold mb-2">Nouveau mot de passe</label>
+                        <input type="password" name="password" required
+                               class="w-full bg-[#282828] border border-gray-700 rounded-lg p-3 text-white focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-semibold mb-2">Confirmer le nouveau</label>
+                        <input type="password" name="password_confirmation" required
+                               class="w-full bg-[#282828] border border-gray-700 rounded-lg p-3 text-white focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none transition">
+                    </div>
+                </div>
+
+                <button type="submit" class="bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 px-6 rounded-lg transition">
+                    Mettre à jour le mot de passe
+                </button>
+            </form>
+        </div>
+
+        <div class="bg-red-900/10 border border-red-500/30 p-8 rounded-2xl">
+            <h2 class="text-xl font-bold text-red-500 mb-4">Supprimer le compte</h2>
+            <p class="text-gray-400 text-sm mb-6">Attention, cette action est irréversible. Toutes vos données seront effacées.</p>
+
+            <form action="{{ route('profil.destroy') }}" method="POST" onsubmit="return confirm('Êtes-vous vraiment sûr de vouloir supprimer votre compte ?');" class="flex flex-col md:flex-row items-end gap-4">
+                @csrf
+                @method('DELETE')
+
+                <div class="w-full">
+                    <label class="block text-gray-300 text-sm font-semibold mb-2">Mot de passe pour confirmer</label>
+                    <input type="password" name="password" placeholder="Votre mot de passe actuel" required
+                           class="w-full bg-[#282828] border border-red-500/30 rounded-lg p-3 text-white focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition">
+                </div>
+
+                <button type="submit" class="bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition whitespace-nowrap">
+                    Supprimer mon compte
+                </button>
+            </form>
+        </div>
+
     </div>
-@endsection
+</x-layout.app>

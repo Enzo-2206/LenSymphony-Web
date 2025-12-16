@@ -1,37 +1,58 @@
-@extends('accueil')
+<x-header />
 
-@section('title', 'Mot de passe oublié')
+<x-layout.guest>
 
-@section('content')
-    <div class="max-w-md mx-auto bg-white p-8 mt-10 rounded-xl shadow-lg">
-        <h2 class="text-3xl font-bold mb-6 text-center text-black">Mot de passe oublié</h2>
+    <h2 class="text-3xl font-bold mb-6 text-center text-white">Mot de passe oublié</h2>
 
-        @if ($errors->any())
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
-                <ul class="list-disc ml-6">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+    <p class="text-gray-400 text-sm text-center mb-6">
+        Entrez votre adresse email et nous vous enverrons un lien pour réinitialiser votre mot de passe.
+    </p>
 
-        <form method="POST" action="{{ route('password.email') }}">
-            @csrf
-
-            <div>
-                <label for="email" class="font-semibold text-black">Adresse email <span class="text-red-500">*</span></label>
-                <input type="email" id="email" name="email" value="{{ old('email') }}" required
-                       class="w-full border rounded p-2 mt-1 focus:ring focus:ring-red-300 text-black @error('email') border-red-500 @enderror">
-            </div>
-
-            <button type="submit" class="w-full bg-red-800 text-white py-2 rounded hover:bg-red-900 transition mt-4">
-                Envoyer le lien
-            </button>
-        </form>
-
-        <div class="mt-6 text-center">
-            <a href="{{ route('login') }}" class="text-red-800 hover:underline">Retour à la connexion</a>
+    {{-- Affichage des messages de succès (envoyé par le contrôleur) --}}
+    @if (session('status'))
+        <div class="bg-green-900/50 border border-green-500 text-green-200 px-4 py-3 rounded mb-6 text-sm text-center">
+            {{ session('status') }}
         </div>
+    @endif
+
+    {{-- Affichage des erreurs --}}
+    @if ($errors->any())
+        <div class="bg-red-900/50 border border-red-500 text-red-200 px-4 py-3 rounded mb-6 text-sm">
+            <ul class="list-disc ml-6">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form method="POST" action="{{ route('password.email') }}" class="space-y-5">
+        @csrf
+
+        <div>
+            <label for="email" class="font-semibold text-gray-300 text-sm">Adresse email <span class="text-purple-500">*</span></label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ old('email') }}"
+                required
+                class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 text-white placeholder-gray-500 transition focus:ring focus:ring-purple-500/20"
+                placeholder="nom@exemple.com"
+            >
+        </div>
+
+        <button type="submit" class="w-full bg-purple-500 text-black font-bold py-3 rounded-full hover:bg-purple-400 transition transform hover:scale-[1.02]">
+            Envoyer le lien
+        </button>
+    </form>
+
+    <div class="mt-6 text-center">
+        <a href="{{ route('login') }}" class="text-sm text-gray-500 hover:text-white hover:underline transition">
+            Retour à la connexion
+        </a>
     </div>
-@endsection
+
+</x-layout.guest>
+
+<x-footer />

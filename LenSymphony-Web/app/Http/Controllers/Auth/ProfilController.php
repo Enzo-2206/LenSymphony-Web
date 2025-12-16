@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password as RulesPassword;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Illuminate\Validation\Rule;
 
 
 class ProfilController {
@@ -19,7 +20,6 @@ class ProfilController {
     public function show(Request $request) {
         $user = $request->user();
 
-        // Log de l'accès au profil pour audit
         Log::info('Profile accessed', [
             'user_id' => $user->id,
             'ip' => $request->ip(),
@@ -30,7 +30,7 @@ class ProfilController {
             'user' => $user,
 //            'twoFactorEnabled' => $user->hasEnabledTwoFactorAuthentication(),
 //            'recoveryCodesCount' => $this->getRecoveryCodesCount($user),
-//            'sessions' => $this->getActiveSessions($request), // Optionnel
+//            'sessions' => $this->getActiveSessions($request),
         ]);
     }
 
@@ -50,22 +50,23 @@ class ProfilController {
         $user = $request->user();
         $originalEmail = $user->email;
 
-        // Validation
         $validator = Validator::make($request->all(), [
-            'name' => ['required', 'string', 'max:255', 'regex:/^[\pL\s\-\.\']+$/u'],
+
+            'name' => ['required', 'string', 'max:255'],
+
             'email' => [
                 'required',
                 'string',
                 'email:rfc,dns',
                 'max:255',
-                'unique:users,email,' . $user->id,
+
+                Rule::unique('users', 'email')->ignore($user->user_id, 'user_id'),
             ],
         ], [
             'name.required' => 'Le nom est obligatoire.',
-            'name.regex' => 'Le nom ne peut contenir que des lettres, espaces, tirets et apostrophes.',
             'email.required' => 'L\'adresse email est obligatoire.',
             'email.email' => 'L\'adresse email doit être valide.',
-            'email.unique' => 'Cette adresse email est déjà utilisée.',
+            'email.unique' => 'Cette adresse email est déjà utilisée par un autre compte.',
         ]);
 
         if ($validator->fails()) {
@@ -74,54 +75,33 @@ class ProfilController {
 
         $validated = $validator->validated();
 
-        // Préparer les données à mettre à jour
         $updateData = [];
-        $changes = [];
 
-        // Vérifier les changements
-        if ($validated['name'] !== $user->name) {
-            $updateData['name'] = $validated['name'];
-            $changes[] = 'nom';
+        if ($validated['name'] !== ($user->username ?? $user->name)) {
+            // Si votre colonne s'appelle 'username', on met à jour 'username'
+            // Si elle s'appelle 'name', changez ci-dessous par $updateData['name']
+            $updateData['username'] = $validated['name'];
         }
 
         if ($validated['email'] !== $user->email) {
             $updateData['email'] = $validated['email'];
-            $updateData['email_verified_at'] = null; // Forcer la revérification
-            $changes[] = 'adresse email';
+            $updateData['email_verified_at'] = null;
         }
 
-        // Si aucun changement, retourner avec message
         if (empty($updateData)) {
-            return redirect()->route('profil.show', ['id' => $request->user()->id])->with(['alert.type' => "info", 'alert.message' => 'Aucune modification n\'a été apportée.']);
+            return redirect()->route('profil.show')->with(['alert.type' => "info", 'alert.message' => 'Aucune modification n\'a été apportée.']);
         }
 
         try {
-            // Mettre à jour l'utilisateur
             $user->update($updateData);
 
-            // Log des modifications
-            Log::info('Profile updated', [
-                'user_id' => $user->id,
-                'changes' => $changes,
-                'old_email' => $originalEmail,
-                'new_email' => $user->email,
-                'ip' => $request->ip(),
-                'timestamp' => now()->toISOString()
-            ]);
-
-            return redirect()->route('profil.show', ['id' => $request->user()->id])
+            return redirect()->route('profil.show')
                 ->with(['alert.type' => "success", 'alert.message' => 'Profil mis à jour avec succès.']);
 
         } catch (\Exception $e) {
-            Log::error('Profil update failed', [
-                'user_id' => $user->id,
-                'error' => $e->getMessage(),
-                'ip' => $request->ip()
-            ]);
-
             return back()
                 ->withInput()
-                ->withErrors(['error' => 'Une erreur est survenue lors de la mise à jour. Veuillez réessayer.']);
+                ->withErrors(['error' => 'Une erreur est survenue lors de la mise à jour.']);
         }
     }
 
