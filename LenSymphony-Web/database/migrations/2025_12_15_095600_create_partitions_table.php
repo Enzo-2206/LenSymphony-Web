@@ -20,7 +20,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('genre', 20);
             $table->string('musicxml_file');
-
+            $table->string('pdf_file')->nullable();
             $table->foreignId('user_id')->constrained('users', 'user_id')->onDelete('cascade');
 
             $table->timestamps();

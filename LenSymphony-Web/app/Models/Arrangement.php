@@ -20,7 +20,6 @@ class Arrangement extends Model
 
     public function user()
     {
-        // On précise 'user_id' car tu n'utilises pas la convention standard 'id'
         return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
 
@@ -45,5 +44,20 @@ class Arrangement extends Model
             'arrangement_id',
             'vote_id'
         );
+    }
+    public function comments()
+    {
+        return $this->hasMany(Comment::class, 'arrangement_id', 'arrangement_id');
+    }
+    public function likes()
+    {
+        return $this->hasMany(Vote::class, 'arrangement_id', 'arrangement_id')
+            ->where('is_dislike', false);
+    }
+
+    public function dislikes()
+    {
+        return $this->hasMany(Vote::class, 'arrangement_id', 'arrangement_id')
+            ->where('is_dislike', true);
     }
 }
