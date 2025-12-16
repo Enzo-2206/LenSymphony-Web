@@ -1,4 +1,4 @@
-<x-layout>
+<x-layout.app-centered>
     <div class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow-sm">
         <h1 class="text-3xl font-bold mb-6 text-gray-900">Contactez-nous</h1>
 
@@ -18,4 +18,4 @@
             </button>
         </form>
     </div>
-</x-layout>
+</x-layout.app-centered>

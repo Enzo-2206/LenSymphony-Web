@@ -6,12 +6,15 @@
     <title>LenSymphony</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-[#121212] text-white flex flex-col min-h-screen font-sans antialiased">
 
 <x-header />
 
-<main class="flex-grow relative z-10 pt-20"> {{ $slot }}
-
+<main class="flex-grow flex items-start justify-center px-6 pt-40">
+    <div class="w-full max-w-4xl">
+        {{ $slot }}
+    </div>
 </main>
 
 <x-footer />
