@@ -16,6 +16,7 @@ class Partition extends Model
         'description',
         'genre',
         'musicxml_file',
+        'pdf_file',
         'user_id'
     ];
 

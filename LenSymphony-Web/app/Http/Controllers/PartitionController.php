@@ -31,8 +31,7 @@ class PartitionController extends Controller
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('composer', 'like', "%{$search}%");
+                $q->where('title', 'like', "%{$search}%");
             });
         }
 
@@ -40,9 +39,9 @@ class PartitionController extends Controller
         if ($request->filled('genre')) {
             $query->where('genre', $request->genre);
         }
-        $partitions = Partition::all();
+        $partitions = $query->get();
         $genres = Partition::select('genre')->distinct()->pluck('genre');
-        return view('partitions.index', compact('partitions'));
+        return view('partitions.index', compact('partitions', 'genres'));
     }
 
     /**
@@ -71,6 +70,10 @@ class PartitionController extends Controller
             $path = $request->file('musicxml_file')->store('partitions', 'public');
             $validated['musicxml_file'] = $path;
         }
+        if ($request->hasFile('pdf_file')) {
+            $pdfPath = $request->file('pdf_file')->store('partitions', 'public');
+            $validated['pdf_file'] = $pdfPath;
+        }
         $validated['user_id'] = Auth::id();
         Partition::create($validated);
         return redirect()->route('partitions.index')
@@ -82,7 +85,15 @@ class PartitionController extends Controller
      */
     public function show(Partition $partition)
     {
-        $partition->load('arrangements');
+        $partition->load([
+            'arrangements' => function($query) {
+                $query->with('user')
+                    ->withCount(['likes', 'dislikes', 'comments']);
+            }
+        ]);
+
+        $partition->loadCount('arrangements');
+
         return view('partitions.show', compact('partition'));
     }
 
@@ -110,20 +121,35 @@ class PartitionController extends Controller
             'musicxml_file' => 'nullable|file|mimes:xml,musicxml,txt|max:10240',
         ]);
         if ($request->hasFile('musicxml_file')) {
-            // Delete the old file so as not to clutter up the server
+
+            if ($partition->arrangements()->count() > 0) {
+                $count = $partition->arrangements()->count();
+                $partition->arrangements()->delete();
+
+                session()->flash('alert.warning', "Attention : Le fichier de partition ayant été modifié, les $count arrangements associés ont été supprimés car ils ne correspondaient plus à l'œuvre.");
+            }
+
             if ($partition->musicxml_file) {
                 Storage::disk('public')->delete($partition->musicxml_file);
             }
-            // Store the new one
+
             $path = $request->file('musicxml_file')->store('partitions', 'public');
             $validated['musicxml_file'] = $path;
+        }
+        if ($request->hasFile('pdf_file')) {
+            if ($partition->pdf_file) {
+                Storage::disk('public')->delete($partition->pdf_file);
+            }
+
+            $pdfPath = $request->file('pdf_file')->store('partitions', 'public');
+            $validated['pdf_file'] = $pdfPath;
         }
 
         // Update
         $partition->update($validated);
 
         return redirect()->route('partitions.show', $partition)
-            ->with('success', 'Partition updated successfully! !');
+            ->with('success', 'Partition mise à jour avec succès.');
     }
 
     /**
@@ -136,6 +162,9 @@ class PartitionController extends Controller
 
         if ($partition->musicxml_file) {
             Storage::disk('public')->delete($partition->musicxml_file);
+        }
+        if ($partition->pdf_file) {
+            Storage::disk('public')->delete($partition->pdf_file);
         }
         $partition->delete();
 
