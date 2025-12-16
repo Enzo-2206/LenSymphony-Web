@@ -8,14 +8,12 @@
         Entrez votre adresse email et nous vous enverrons un lien pour réinitialiser votre mot de passe.
     </p>
 
-    {{-- Affichage des messages de succès (envoyé par le contrôleur) --}}
     @if (session('status'))
         <div class="bg-green-900/50 border border-green-500 text-green-200 px-4 py-3 rounded mb-6 text-sm text-center">
             {{ session('status') }}
         </div>
     @endif
 
-    {{-- Affichage des erreurs --}}
     @if ($errors->any())
         <div class="bg-red-900/50 border border-red-500 text-red-200 px-4 py-3 rounded mb-6 text-sm">
             <ul class="list-disc ml-6">

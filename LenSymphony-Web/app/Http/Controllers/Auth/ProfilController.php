@@ -34,81 +34,51 @@ class ProfilController {
         ]);
     }
 
-    /**
-     * Afficher le formulaire d'édition du profil
-     */
     public function edit(Request $request): View {
         return view('profil.edit', [
             'user' => $request->user(),
         ]);
     }
 
-    /**
-     * Mettre à jour les informations du profil (nom et email)
-     */
-    public function updateProfil(Request $request): RedirectResponse {
-        $user = $request->user();
-        $originalEmail = $user->email;
+    public function updateProfil(Request $request)
+    {
+        $user = Auth::user();
 
-        $validator = Validator::make($request->all(), [
-
-            'name' => ['required', 'string', 'max:255'],
-
-            'email' => [
+        $validated = $request->validate([
+            'username' => [
                 'required',
                 'string',
-                'email:rfc,dns',
                 'max:255',
+                \Illuminate\Validation\Rule::unique('users')->ignore($user->user_id, 'user_id')
+            ],
 
-                Rule::unique('users', 'email')->ignore($user->user_id, 'user_id'),
+            // 2. On valide 'email'
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                \Illuminate\Validation\Rule::unique('users')->ignore($user->user_id, 'user_id')
             ],
         ], [
-            'name.required' => 'Le nom est obligatoire.',
+            // Messages personnalisés pour être clair
+            'username.required' => 'Le nom d\'utilisateur est obligatoire.',
+            'username.unique' => 'Ce nom d\'utilisateur est déjà pris.',
             'email.required' => 'L\'adresse email est obligatoire.',
-            'email.email' => 'L\'adresse email doit être valide.',
-            'email.unique' => 'Cette adresse email est déjà utilisée par un autre compte.',
+            'email.email' => 'Le format de l\'adresse email n\'est pas valide.',
+            'email.unique' => 'Cet email est déjà utilisé par un autre compte.',
         ]);
 
-        if ($validator->fails()) {
-            return back()->withErrors($validator);
-        }
+        $user->update([
+            'username' => $validated['username'], // On met à jour la colonne 'username'
+            'email' => $validated['email'],
+        ]);
 
-        $validated = $validator->validated();
-
-        $updateData = [];
-
-        if ($validated['name'] !== ($user->username ?? $user->name)) {
-            // Si votre colonne s'appelle 'username', on met à jour 'username'
-            // Si elle s'appelle 'name', changez ci-dessous par $updateData['name']
-            $updateData['username'] = $validated['name'];
-        }
-
-        if ($validated['email'] !== $user->email) {
-            $updateData['email'] = $validated['email'];
-            $updateData['email_verified_at'] = null;
-        }
-
-        if (empty($updateData)) {
-            return redirect()->route('profil.show')->with(['alert.type' => "info", 'alert.message' => 'Aucune modification n\'a été apportée.']);
-        }
-
-        try {
-            $user->update($updateData);
-
-            return redirect()->route('profil.show')
-                ->with(['alert.type' => "success", 'alert.message' => 'Profil mis à jour avec succès.']);
-
-        } catch (\Exception $e) {
-            return back()
-                ->withInput()
-                ->withErrors(['error' => 'Une erreur est survenue lors de la mise à jour.']);
-        }
+        return redirect()->route('profil.show')->with('success', 'Profil mis à jour avec succès.');
     }
 
     public function updatePassword(Request $request) {
         $user = $request->user();
 
-        // Validation du mot de passe
         $validator = Validator::make($request->all(), [
             'current_password' => ['required', 'string'],
             'password' => [
@@ -132,26 +102,22 @@ class ProfilController {
         $validated = $validator->validated();
 
         try {
-            // Vérifier le mot de passe actuel
             if (!Hash::check($validated['current_password'], $user->password)) {
                 throw ValidationException::withMessages([
                     'current_password' => ['Le mot de passe actuel est incorrect.'],
                 ]);
             }
 
-            // Vérifier que le nouveau mot de passe est différent
             if (Hash::check($validated['password'], $user->password)) {
                 throw ValidationException::withMessages([
                     'password' => ['Le nouveau mot de passe doit être différent du mot de passe actuel.'],
                 ]);
             }
 
-            // Mettre à jour le mot de passe
             $user->update([
                 'password' => Hash::make($validated['password']),
             ]);
 
-            // Log du changement de mot de passe
             Log::info('Password updated', [
                 'user_id' => $user->id,
                 'ip' => $request->ip(),
@@ -176,12 +142,8 @@ class ProfilController {
         }
     }
 
-    /**
-     * Supprimer le compte utilisateur
-     */
     public function destroy(Request $request): RedirectResponse
     {
-        // Validation du mot de passe pour confirmer la suppression
         $request->validate([
             'password' => ['required', 'current_password'],
         ], [
@@ -192,7 +154,6 @@ class ProfilController {
         $user = $request->user();
 
         try {
-            // Log avant suppression
             Log::warning('Account deletion initiated', [
                 'user_id' => $user->id,
                 'email' => $user->email,
@@ -201,13 +162,10 @@ class ProfilController {
             ]);
 
 
-            // Déconnecter l'utilisateur
             Auth::logout();
 
-            // Supprimer l'utilisateur
             $user->delete();
 
-            // Invalider la session
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 

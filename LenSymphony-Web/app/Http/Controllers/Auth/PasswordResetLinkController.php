@@ -25,18 +25,14 @@ class PasswordResetLinkController extends Controller {
 
     public function store(Request $request): RedirectResponse {
 
-        // Validation des informations
         $this->validateRequest($request);
 
-        //Validation avant envoi
         $this->beforeSendingResetLink($request);
 
-        // Envoi du lien de réinitialisation
         $status = Password::sendResetLink(
             $request->only('email')
         );
 
-        // Logique après envoi
         $this->afterSendingResetLink($request, $status);
 
         return $status === Password::RESET_LINK_SENT

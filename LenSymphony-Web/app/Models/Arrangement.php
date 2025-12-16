@@ -20,7 +20,6 @@ class Arrangement extends Model
 
     public function user()
     {
-        // On précise 'user_id' car tu n'utilises pas la convention standard 'id'
         return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
 

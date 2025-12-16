@@ -36,7 +36,6 @@
                     </span>
                 </div>
 
-                {{-- Compteur d'arrangements --}}
                 <div class="flex items-center gap-1 bg-white/5 px-2 py-1 rounded" title="Nombre d'arrangements">
                     <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2c1.657 0 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2c1.657 0 3 .895 3 2zM9 10l12-3"/></svg>
                     <span class="font-bold text-gray-200">
@@ -47,25 +46,20 @@
         </div>
     </a>
 
-    {{-- BARRE D'ACTIONS (FOOTER) --}}
     <div class="p-3 bg-white/5 flex justify-between items-center gap-2 border-t border-white/5">
 
-        {{-- Bouton VOIR --}}
         <a href="{{ route('partitions.show', $partition) }}" class="flex-1 text-center text-xs font-bold uppercase tracking-wide text-gray-400 hover:text-white hover:bg-white/10 py-2 rounded transition">
             Voir détails
         </a>
 
-        {{-- Actions PROPRIÉTAIRE ou ADMIN --}}
         @auth
             @if(Auth::user()->user_id === $partition->user_id || Auth::user()->role === 'admin')
 
                 <div class="flex items-center gap-1 border-l border-white/10 pl-2">
-                    {{-- Modifier --}}
                     <a href="{{ route('partitions.edit', $partition) }}" class="p-1.5 hover:bg-white/10 rounded text-yellow-500 transition" title="Modifier">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                     </a>
 
-                    {{-- Supprimer (Si pas d'arrangements) --}}
                     @if(($partition->arrangements_count ?? 0) === 0)
                         <form action="{{ route('partitions.destroy', $partition) }}" method="POST" onsubmit="return confirm('Supprimer définitivement ?');">
                             @csrf
@@ -75,7 +69,6 @@
                             </button>
                         </form>
                     @else
-                        {{-- Cadenas (Suppression impossible) --}}
                         <span class="p-1.5 text-gray-600 cursor-not-allowed" title="Suppression impossible (Arrangements existants)">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                         </span>

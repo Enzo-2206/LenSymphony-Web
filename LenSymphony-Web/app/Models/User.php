@@ -48,14 +48,20 @@ class User extends Authenticatable
         return $this->role === 'utilisateur';
     }
 
+    /**
+     * Vérifie si l'utilisateur est un admin
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    /**
+     * Vérifie si l'utilisateur est un arrangeur
+     */
     public function isArrangeur(): bool
     {
         return $this->role === 'arrangeur';
-    }
-
-    public function isAdmin(): bool
-    {
-        return $this->role === 'administrateur';
     }
 
     /**

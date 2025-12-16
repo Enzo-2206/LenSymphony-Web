@@ -37,7 +37,17 @@
             @endif
         </form>
 
-
+        @auth
+            @if(Auth::user()->isArrangeur() || Auth::user()->role === 'admin')
+                <a href="{{ route('partitions.create') }}"
+                   class="bg-purple-600 hover:bg-purple-500 text-white px-6 py-3 rounded-xl font-bold transition flex items-center gap-2 shadow-lg shadow-purple-600/20 whitespace-nowrap">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>Nouvelle Partition</span>
+                </a>
+            @endif
+        @endauth
 
             <div class="flex gap-4 items-center w-full md:w-auto">
 
@@ -60,19 +70,11 @@
                 </div>
             @endforelse
         </div>
-    
-        @auth
-            @if(auth()->user()->role === 'admin' || auth()->user()->role === 'arrangeur')
-                <a href="{{ route('partitions.create') }}"
-                   class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded shadow-lg transition duration-300 flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
-                    </svg>
-                    Nouvelle Partition
-                </a>
-            @endif
-        @endauth
+
+
 
     </div>
 
 </x-layout.app>
+
+

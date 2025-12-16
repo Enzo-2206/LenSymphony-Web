@@ -39,7 +39,6 @@ class NewPasswordController extends Controller {
         ])->validate();
 
 
-        // Tentative de réinitialisation
         $status = Password::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function ($user, $password) {
@@ -52,7 +51,6 @@ class NewPasswordController extends Controller {
             }
         );
 
-        // Vérification du résultat
         if ($status === Password::PASSWORD_RESET) {
             return redirect()->route('login')
                 ->with('alert.type', 'success')
