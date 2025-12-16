@@ -11,7 +11,6 @@
         </a>
     </p>
 
-    {{-- Affichage des erreurs globales --}}
     @if ($errors->any())
         <div class="bg-red-900/50 border border-red-500 text-red-200 px-4 py-3 rounded mb-6 text-sm">
             <ul class="list-disc ml-6">
