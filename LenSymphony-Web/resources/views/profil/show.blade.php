@@ -1,6 +1,5 @@
 <x-layout.app>
 
-@extends('welcome')
 
     <div class="max-w-4xl mx-auto space-y-8">
 

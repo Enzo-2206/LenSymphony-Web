@@ -1,6 +1,5 @@
 <x-layout.app>
     <div class="max-w-3xl mx-auto w-full space-y-8 pb-12">
-@extends('welcome')
 
         <h1 class="text-3xl font-bold text-white mb-8">Paramètres du compte</h1>
 
