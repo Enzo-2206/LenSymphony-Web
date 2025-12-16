@@ -7,7 +7,8 @@
 
     <title>{{ config('app.name', 'LenSymphony') }}</title>
 
-    @vite('resources/css/app.css')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
 </head>
 
 <body class="font-sans bg-black text-white min-h-screen flex flex-col">
