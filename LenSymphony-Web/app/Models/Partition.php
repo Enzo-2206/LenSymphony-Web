@@ -20,5 +20,5 @@ class Partition extends Model
     ];
 
     public function user() { return $this->belongsTo(User::class); }
-    public function arrangements() { return $this->hasMany(Arrangement::class); }
+    public function arrangements() { return $this->hasMany(Arrangement::class, 'partition_id', 'partition_id'); }
 }
