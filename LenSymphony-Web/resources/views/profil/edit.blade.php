@@ -1,4 +1,4 @@
-@extends('accueil')
+@extends('welcome')
 
 @section('title', 'Modifier mon profil')
 
