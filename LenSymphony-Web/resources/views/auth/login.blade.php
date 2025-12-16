@@ -11,7 +11,6 @@
         </a>
     </p>
 
-    {{-- Affichage des erreurs --}}
     @if ($errors->any())
         <div class="bg-red-900/50 border border-red-500 text-red-200 px-4 py-3 rounded mb-6 text-sm">
             <ul class="list-disc ml-6">
@@ -40,7 +39,7 @@
         <div>
             <div class="flex justify-between items-center">
                 <label class="font-semibold text-gray-300 text-sm">Mot de passe :</label>
-                <a href="#" class="text-xs text-purple-500 hover:underline hover:text-purple-400">
+                <a href="{{ route('password.request') }}" class="text-xs text-purple-500 hover:underline hover:text-purple-400">
                     Mot de passe oublié ?
                 </a>
             </div>
@@ -76,5 +75,6 @@
     </form>
 
 </x-layout.guest>
+
 
 
