@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Partition;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -14,14 +16,16 @@ class ArrangementFactory extends Factory
      *
      * @return array<string, mixed>
      */
+
+
     public function definition(): array
     {
         return [
-            'name' => 'Arrangement ' . fake()->word(),
-            'description' => fake()->paragraph(),
-            'audio_file' => 'audio/demo.wav', // Fichier fictif
-            'partition_id' => \App\Models\Partition::factory(),
-            'user_id' => \App\Models\User::factory(),
+            'name' => 'Arrangement ' . fake()->text(50),
+            'description' => fake()->text(),
+            'audio_file' => fake()->text(255),
+            'partition_id' => Partition::factory(),
+            'user_id' => User::factory(),
         ];
     }
 }
