@@ -4,9 +4,6 @@
 
 
         <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
-            <h1 class="text-3xl font-bold text-white">
-                Partitions disponibles
-            </h1>
 
             <input
                 type="text"
@@ -39,16 +36,9 @@
                 </a>
             @endif
         </form>
-        <h1 class="text-3xl font-bold mb-8 text-white">
-            Partitions disponibles
-        </h1>
 
 
             <div class="flex gap-4 items-center w-full md:w-auto">
-                <form method="GET" action="{{ route('partitions.index') }}" class="flex-1">
-                    <input type="text" name="search" placeholder="Rechercher..." value="{{ request('search') }}"
-                           class="w-full bg-[#181818] border border-white/10 rounded-lg px-4 py-2 text-white focus:border-purple-500 outline-none">
-                </form>
 
                 @auth
                     @if(Auth::user()->isArrangeur())
