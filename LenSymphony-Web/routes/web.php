@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ArrangementController;
 use App\Http\Controllers\Auth\ProfilController;
 use App\Http\Controllers\PartitionController;
 use Illuminate\Support\Facades\Route;
@@ -16,8 +17,9 @@ Route::get('/', [PartitionController::class, 'index'])->name('home');
 Route::get('/', [PartitionController::class, 'home'])->name('home');
 
 Route::get('/partitions', [PartitionController::class, 'index'])->name('partitions.index');
+Route::get('/arrangements/{arrangement}', [ArrangementController::class, 'show'])
+    ->name('arrangements.show');
 
-Route::view('/about', 'about')->name('about');
 Route::view('/contact', 'contact')->name('contact');
 
 Route::view('/login', 'auth.login')->name('login');
