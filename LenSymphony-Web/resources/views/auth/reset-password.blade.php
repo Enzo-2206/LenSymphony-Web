@@ -1,86 +1,46 @@
-@extends('accueil')
+<x-header />
 
-@section('title', 'Réinitialiser le mot de passe')
+<x-layout.guest>
+    <h2 class="text-2xl font-bold mb-6 text-center text-white">Nouveau mot de passe</h2>
 
-@section('content')
-    <div class="max-w-md mx-auto mt-10 bg-white p-8 rounded-lg shadow-md text-black">
-        <h2 class="text-2xl font-bold mb-6 text-center text-black">
-            <i class="fas fa-lock-open"></i> Réinitialiser le mot de passe
-        </h2>
-
-        <p class="text-gray-800 mb-6 text-center">
-            Entrez votre nouveau mot de passe ci-dessous.
-        </p>
-
-        <form method="POST" action="{{ route('password.store') }}">
-            @csrf
-
-            <input type="hidden" name="token" value="{{ $request->route('token') }}">
-
-            <!-- Champ Email -->
-            <div class="mb-4">
-                <label for="email" class="block text-gray-800 font-medium mb-2">
-                    Adresse email <span class="text-red-500">*</span>
-                </label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ old('email', $request->email) }}"
-                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-black @error('email') border-red-500 @enderror"
-                    required
-                    autofocus
-                >
-                @error('email')
-                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <!-- Champ Nouveau mot de passe -->
-            <div class="mb-4">
-                <label for="password" class="block text-gray-800 font-medium mb-2">
-                    Nouveau mot de passe <span class="text-red-500">*</span>
-                </label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-black @error('password') border-red-500 @enderror"
-                    placeholder="Minimum 8 caractères"
-                    required
-                >
-                @error('password')
-                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <!-- Champ Confirmation mot de passe -->
-            <div class="mb-6">
-                <label for="password_confirmation" class="block text-gray-800 font-medium mb-2">
-                    Confirmer le mot de passe <span class="text-red-500">*</span>
-                </label>
-                <input
-                    type="password"
-                    id="password_confirmation"
-                    name="password_confirmation"
-                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-black"
-                    required
-                >
-            </div>
-
-            <!-- Bouton de validation -->
-            <button
-                type="submit"
-                class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200"
-            >
-                <i class="fas fa-check"></i> Réinitialiser le mot de passe
-            </button>
-        </form>
-
-        <div class="mt-6 text-center">
-            <a href="{{ route('login') }}" class="text-blue-600 hover:underline">
-                <i class="fas fa-arrow-left"></i> Retour à la connexion
-            </a>
+    {{-- Affichage des erreurs --}}
+    @if ($errors->any())
+        <div class="bg-red-900/50 border border-red-500 text-red-200 px-4 py-3 rounded mb-6 text-sm">
+            <ul class="list-disc ml-6">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
-    </div>
-@endsection
+    @endif
+
+    {{-- CORRECTION ICI : action="{{ route('password.update') }}" --}}
+    <form method="POST" action="{{ route('password.update') }}" class="space-y-4">
+        @csrf
+
+        {{-- IMPORTANT : Le Token de sécurité (caché) --}}
+        <input type="hidden" name="token" value="{{ $request->route('token') }}">
+
+        <div>
+            <label class="font-semibold text-gray-300 text-sm">Adresse mail :</label>
+            <input type="email" name="email" value="{{ old('email', $request->email) }}" required
+                   class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 text-white placeholder-gray-500 transition focus:ring focus:ring-purple-500/20">
+        </div>
+
+        <div>
+            <label class="font-semibold text-gray-300 text-sm">Nouveau mot de passe :</label>
+            <input type="password" name="password" required autofocus
+                   class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 text-white placeholder-gray-500 transition focus:ring focus:ring-purple-500/20">
+        </div>
+
+        <div>
+            <label class="font-semibold text-gray-300 text-sm">Confirmez le mot de passe :</label>
+            <input type="password" name="password_confirmation" required
+                   class="w-full bg-[#282828] border border-transparent focus:border-purple-500 rounded p-3 mt-1 text-white placeholder-gray-500 transition focus:ring focus:ring-purple-500/20">
+        </div>
+
+        <button type="submit" class="w-full bg-purple-500 text-black font-bold py-3 rounded-full hover:bg-purple-400 transition transform hover:scale-[1.02] mt-2">
+            Réinitialiser le mot de passe
+        </button>
+    </form>
+</x-layout.guest>

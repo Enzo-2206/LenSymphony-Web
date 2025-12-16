@@ -1,21 +1,27 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LenSymphony</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{{ config('app.name', 'LenSymphony') }}</title>
+
+    {{-- C'est cette ligne qui charge le style CSS --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
 </head>
-<body class="bg-[#121212] text-white flex flex-col min-h-screen font-sans antialiased">
 
-{{-- Attention : Assure-toi que le composant x-header existe --}}
+<body class="font-sans bg-black text-white min-h-screen flex flex-col justify-between">
+
+{{-- Navbar (Header) --}}
 <x-header />
 
-<main class="flex-grow flex items-center justify-center px-6 pt-24">
+{{-- Contenu de la page (Slot) --}}
+<main class="flex-grow pt-24 pb-12 px-4">
     {{ $slot }}
 </main>
 
+{{-- Footer --}}
 <x-footer />
 
 </body>
