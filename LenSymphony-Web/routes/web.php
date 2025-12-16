@@ -75,6 +75,21 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/partitions/{partition}/arrangements/create', [ArrangementController::class, 'create'])
+        ->name('arrangements.create');
+
+    Route::post('/arrangements', [ArrangementController::class, 'store'])
+        ->name('arrangements.store');
+
+    Route::get('/arrangements/{arrangement}/edit', [ArrangementController::class, 'edit'])
+        ->name('arrangements.edit');
+
+    Route::put('/arrangements/{arrangement}', [ArrangementController::class, 'update'])
+        ->name('arrangements.update');
+
+    Route::delete('/arrangements/{arrangement}', [ArrangementController::class, 'destroy'])
+        ->name('arrangements.destroy');
+
     Route::get('/partitions/create', [PartitionController::class, 'create'])->name('partitions.create');
     Route::post('/partitions', [PartitionController::class, 'store'])->name('partitions.store');
     Route::get('/partitions/{partition}', [PartitionController::class, 'show'])->name('partitions.show');
