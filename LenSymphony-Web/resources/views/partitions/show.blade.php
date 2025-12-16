@@ -1,7 +1,6 @@
 <x-layout.app>
     <div class="container mx-auto px-6 py-12">
 
-        {{-- GESTION DES MESSAGES FLASH (Important pour le feedback modification fichier) --}}
         @if(session('alert.warning'))
             <div class="mb-6 bg-yellow-900/50 border border-yellow-500 text-yellow-200 px-4 py-3 rounded-lg flex items-center gap-2">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
@@ -14,8 +13,24 @@
                 {{ session('alert.success') }}
             </div>
         @endif
+            <div class="bg-[#181818] rounded-2xl p-8 border border-white/10 shadow-2xl flex flex-col md:flex-row gap-8 mb-12">
 
-        {{-- INFO PARTITION --}}
+                    @if($partition->musicxml_file)
+                        <a href="{{ Storage::url($partition->musicxml_file) }}" target="_blank"
+                           class="bg-white hover:bg-gray-200 text-black px-6 py-3 rounded-xl font-bold transition transform hover:scale-[1.02] flex items-center justify-center gap-2 shadow-lg text-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2c1.657 0 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2c1.657 0 3 .895 3 2zM9 10l12-3"/></svg>
+                            Télécharger MusicXML
+                        </a>
+                    @endif
+
+                    @if($partition->pdf_file)
+                        <a href="{{ Storage::url($partition->pdf_file) }}" target="_blank"
+                           class="bg-red-600 hover:bg-red-500 text-white px-6 py-3 rounded-xl font-bold transition transform hover:scale-[1.02] flex items-center justify-center gap-2 shadow-lg text-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                            Télécharger PDF
+                        </a>
+                    @endif
+                </div>
         <div class="bg-[#181818] rounded-2xl p-8 border border-white/10 shadow-2xl flex flex-col md:flex-row gap-8 mb-12">
 
             <div class="flex-grow flex flex-col justify-center">
@@ -46,11 +61,9 @@
                     </div>
                 </div>
 
-                {{-- ZONE D'ACTIONS (Modifier / Supprimer) --}}
                 @auth
                     <div class="flex flex-wrap gap-4 border-t border-white/10 pt-6">
 
-                        {{-- 1. BOUTON MODIFIER (Toujours visible si on a les droits) --}}
                         @can('update', $partition)
                             <a href="{{ route('partitions.edit', $partition) }}" class="px-5 py-2 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition font-medium text-sm flex items-center gap-2">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
@@ -58,7 +71,6 @@
                             </a>
                         @endcan
 
-                        {{-- 2. BOUTON SUPPRIMER (Conditionnel) --}}
                         @can('delete', $partition)
                             @if($partition->arrangements_count === 0)
                                 {{-- Cas : Pas d'arrangements -> Suppression autorisée --}}
@@ -70,7 +82,6 @@
                                     </button>
                                 </form>
                             @else
-                                {{-- Cas : Arrangements existants -> Suppression bloquée (Cadenas) --}}
                                 <div class="px-5 py-2 rounded-lg bg-yellow-500/10 text-yellow-600 border border-yellow-500/20 text-xs font-semibold flex items-center gap-2 cursor-not-allowed opacity-75" title="Suppression impossible car des arrangements sont liés à cette partition">
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                                     Suppression bloquée
@@ -80,7 +91,6 @@
 
                     </div>
 
-                    {{-- Note explicative discrète si arrangements présents --}}
                     @if($partition->arrangements_count > 0 && Auth::user()->can('update', $partition))
                         <p class="mt-3 text-xs text-gray-500 italic">
                             Note : Modifier le fichier de cette partition supprimera automatiquement les arrangements ci-dessous.
@@ -91,7 +101,6 @@
             </div>
         </div>
 
-        {{-- SECTION ARRANGEMENTS --}}
         <div class="mb-8 flex items-end justify-between">
             <h2 class="text-3xl font-bold text-white tracking-tight flex items-center gap-3">
                 <span class="text-purple-500"></span> Arrangements
