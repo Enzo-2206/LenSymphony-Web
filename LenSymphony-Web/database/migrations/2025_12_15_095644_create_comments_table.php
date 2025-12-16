@@ -19,8 +19,8 @@ return new class extends Migration
             $table->text('content');
             $table->integer('rating');
             $table->dateTime('publication_date')->default('CURRENT_TIMESTAMP');
-            $table->foreignIdFor(User::class)->constrained()->onDelete('cascade');
-            $table->foreignIdFor(Arrangement::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(User::class, 'user_id')->constrained('users','user_id')->onDelete('cascade');
+            $table->foreignIdFor(Arrangement::class,'arrangement_id')->constrained('arrangements', 'arrangement_id')->onDelete('cascade');
             $table->timestamps();
         });
     }
