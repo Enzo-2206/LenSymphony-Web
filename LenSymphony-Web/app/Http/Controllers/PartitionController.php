@@ -70,6 +70,10 @@ class PartitionController extends Controller
             $path = $request->file('musicxml_file')->store('partitions', 'public');
             $validated['musicxml_file'] = $path;
         }
+        if ($request->hasFile('pdf_file')) {
+            $pdfPath = $request->file('pdf_file')->store('partitions', 'public');
+            $validated['pdf_file'] = $pdfPath;
+        }
         $validated['user_id'] = Auth::id();
         Partition::create($validated);
         return redirect()->route('partitions.index')
@@ -81,7 +85,12 @@ class PartitionController extends Controller
      */
     public function show(Partition $partition)
     {
-        $partition->load(['arrangements.user']);
+        $partition->load([
+            'arrangements' => function($query) {
+                $query->with('user')
+                    ->withCount(['likes', 'dislikes', 'comments']);
+            }
+        ]);
 
         $partition->loadCount('arrangements');
 
@@ -127,6 +136,14 @@ class PartitionController extends Controller
             $path = $request->file('musicxml_file')->store('partitions', 'public');
             $validated['musicxml_file'] = $path;
         }
+        if ($request->hasFile('pdf_file')) {
+            if ($partition->pdf_file) {
+                Storage::disk('public')->delete($partition->pdf_file);
+            }
+
+            $pdfPath = $request->file('pdf_file')->store('partitions', 'public');
+            $validated['pdf_file'] = $pdfPath;
+        }
 
         // Update
         $partition->update($validated);
@@ -145,6 +162,9 @@ class PartitionController extends Controller
 
         if ($partition->musicxml_file) {
             Storage::disk('public')->delete($partition->musicxml_file);
+        }
+        if ($partition->pdf_file) {
+            Storage::disk('public')->delete($partition->pdf_file);
         }
         $partition->delete();
 

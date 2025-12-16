@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Arrangement;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,6 +14,8 @@ return new class extends Migration
     {
         Schema::create('votes', function (Blueprint $table) {
             $table->boolean('is_like');
+            $table->foreignIdFor(Arrangement::class,'arrangement_id')->constrained('arrangements', 'arrangement_id')->onDelete('cascade');
+
         });
     }
 
