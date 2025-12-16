@@ -2,22 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PartitionController;
+use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/', [PartitionController::class, 'index'])->name('home');
-
 Route::get('/partitions', [PartitionController::class, 'index'])->name('partitions.index');
-Route::get('/partitions/{partition}', [PartitionController::class, 'show'])
-    ->name('partitions.show');
-
-Route::middleware(['auth'])->group(function () {
-    Route::get('/partitions/create', [PartitionController::class, 'create'])->name('partitions.create');
-    Route::post('/partitions', [PartitionController::class, 'store'])->name('partitions.store');
-
-    Route::get('/partitions/{partition}/edit', [PartitionController::class, 'edit'])->name('partitions.edit');
-    Route::put('/partitions/{partition}', [PartitionController::class, 'update'])->name('partitions.update');
-
-    Route::delete('/partitions/{partition}', [PartitionController::class, 'destroy'])->name('partitions.destroy');
-});
 
 Route::view('/about', 'about')->name('about');
 Route::view('/contact', 'contact')->name('contact');
@@ -25,4 +16,61 @@ Route::view('/contact', 'contact')->name('contact');
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
 
-Route::resource('partitions', PartitionController::class);
+Route::post('/register', function (Request $request) {
+    $validated = $request->validate([
+        'username' => 'required|string|max:255|unique:users',
+        'email' => 'required|string|email|max:255|unique:users',
+        'password' => 'required|string|confirmed|min:8',
+    ]);
+
+    $user = User::create([
+        'username' => $validated['username'],
+        'email' => $validated['email'],
+        'password' => Hash::make($validated['password']),
+        'role' => 'utilisateur',
+    ]);
+
+    Auth::login($user);
+    return redirect('/');
+
+})->name('register.submit');
+
+Route::post('/login', function (Request $request) {
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required'],
+    ]);
+
+    if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        $request->session()->regenerate();
+        return redirect()->intended('/');
+    }
+
+    return back()->withErrors([
+        'email' => 'Les identifiants ne correspondent pas.',
+    ])->onlyInput('email');
+});
+
+Route::post('/logout', function (Request $request) {
+    Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+    return redirect('/');
+})->name('logout');
+
+
+Route::middleware(['auth'])->group(function () {
+
+
+    Route::get('/partitions/{partition}', [PartitionController::class, 'show'])
+        ->name('partitions.show');
+
+
+    Route::get('/partitions/create', [PartitionController::class, 'create'])->name('partitions.create');
+    Route::post('/partitions', [PartitionController::class, 'store'])->name('partitions.store');
+
+    Route::get('/partitions/{partition}/edit', [PartitionController::class, 'edit'])->name('partitions.edit');
+    Route::put('/partitions/{partition}', [PartitionController::class, 'update'])->name('partitions.update');
+    Route::delete('/partitions/{partition}', [PartitionController::class, 'destroy'])->name('partitions.destroy');
+});
+
