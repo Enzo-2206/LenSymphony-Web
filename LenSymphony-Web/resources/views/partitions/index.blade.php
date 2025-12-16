@@ -38,6 +38,7 @@
         </form>
 
 
+
             <div class="flex gap-4 items-center w-full md:w-auto">
 
                 @auth
@@ -59,9 +60,7 @@
                 </div>
             @endforelse
         </div>
-        <h1 class="text-3xl font-bold mb-8 text-white">
-            Partitions disponibles
-        </h1>
+    
         @auth
             @if(auth()->user()->role === 'admin' || auth()->user()->role === 'arrangeur')
                 <a href="{{ route('partitions.create') }}"
@@ -75,9 +74,5 @@
         @endauth
 
     </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        @foreach($partitions as $partition)
-            <x-partition-card :partition="$partition"/>
-        @endforeach
-    </div>
+
 </x-layout.app>
