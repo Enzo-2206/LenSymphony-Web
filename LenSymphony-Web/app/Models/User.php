@@ -14,6 +14,9 @@ class User extends Authenticatable
      * Les attributs qui peuvent être assignés en masse.
      * Important : J'ai ajouté name/firstname pour votre formulaire d'inscription.
      */
+
+    protected $primaryKey = 'user_id';
+
     protected $fillable = [
         'username',
         'email',
@@ -34,13 +37,11 @@ class User extends Authenticatable
         ];
     }
 
-    // --- RELATIONS ---
     public function partitions() { return $this->hasMany(Partition::class); }
     public function arrangements() { return $this->hasMany(Arrangement::class); }
     public function comments() { return $this->hasMany(Comment::class); }
     public function votes() { return $this->hasMany(Vote::class); }
 
-    // --- GESTION DES RÔLES (En Français selon votre tableau) ---
 
     public function isUser(): bool
     {

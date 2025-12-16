@@ -18,8 +18,6 @@ class VoteFactory extends Factory
     {
         return [
             'is_like' => fake()->boolean(70),
-            'user_id' => \App\Models\User::factory(),
-            'arrangement_id' => \App\Models\Arrangement::factory(),
         ];
     }
 }

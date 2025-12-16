@@ -82,4 +82,4 @@
 
 </x-layout.guest>
 
-<x-footer/>
+

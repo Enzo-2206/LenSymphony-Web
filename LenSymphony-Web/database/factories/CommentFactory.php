@@ -17,8 +17,8 @@ class CommentFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => fake()->sentence(4),
-            'content' => fake()->text(150),
+            'title' => fake()->text(100),
+            'content' => fake()->text(),
             'rating' => fake()->numberBetween(1, 5),
             'user_id' => \App\Models\User::factory(),
             'arrangement_id' => \App\Models\Arrangement::factory(),

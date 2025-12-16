@@ -28,6 +28,9 @@
         {{ $slot }}
 
     </div>
+    <div class="mt-8 text-center text-gray-500 text-xs">
+        <p>&copy; {{ date('Y') }} LenSymphony.</p>
+    </div>
 </div>
 
 </body>

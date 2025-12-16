@@ -11,12 +11,6 @@ class TrackSeeder extends Seeder
 {
     public function run(): void
     {
-        $arrangements = Arrangement::all();
-        $instruments = Instrument::all();
-
-        Track::factory(10)
-            ->recycle($arrangements)
-            ->recycle($instruments)
-            ->create();
+        Track::factory()->count(10)->create();
     }
 }
