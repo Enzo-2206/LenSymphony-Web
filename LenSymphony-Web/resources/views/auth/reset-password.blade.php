@@ -3,7 +3,6 @@
 <x-layout.guest>
     <h2 class="text-2xl font-bold mb-6 text-center text-white">Nouveau mot de passe</h2>
 
-    {{-- Affichage des erreurs --}}
     @if ($errors->any())
         <div class="bg-red-900/50 border border-red-500 text-red-200 px-4 py-3 rounded mb-6 text-sm">
             <ul class="list-disc ml-6">
@@ -14,11 +13,9 @@
         </div>
     @endif
 
-    {{-- CORRECTION ICI : action="{{ route('password.update') }}" --}}
     <form method="POST" action="{{ route('password.update') }}" class="space-y-4">
         @csrf
 
-        {{-- IMPORTANT : Le Token de sécurité (caché) --}}
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
         <div>

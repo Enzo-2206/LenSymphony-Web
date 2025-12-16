@@ -53,9 +53,13 @@ class PartitionPolicy
      */
     public function delete(User $user, Partition $partition): bool
     {
-        $isAuthorized = ($user->role === 'admin') || ($user->role === 'arrangeur' && $user->user_id=== $partition->user_id);
-        $hasNoArrangements = $partition->arrangements()->doesntExist();
+        if ($user->role === 'admin' || $user->isAdmin()) {
+            return true;
+        }
+        if ($user->role === 'arrangeur' || $user->isArrangeur()) {
+            return $user->user_id === $partition->user_id;
+        }
 
-        return  $isAuthorized && $hasNoArrangements;
+        return false;
     }
 }

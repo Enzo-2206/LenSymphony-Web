@@ -8,7 +8,6 @@
                 @csrf
                 @method('PUT')
 
-                {{-- Titre --}}
                 <div>
                     <label class="block text-gray-400 mb-2 text-sm font-semibold">Titre</label>
                     <input type="text" name="title" value="{{ old('title', $partition->title) }}"
@@ -16,7 +15,6 @@
                     @error('title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
-                {{-- Compositeur & Genre --}}
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-gray-400 mb-2 text-sm font-semibold">Compositeur</label>
@@ -33,14 +31,12 @@
                     </div>
                 </div>
 
-                {{-- Description --}}
                 <div>
                     <label class="block text-gray-400 mb-2 text-sm font-semibold">Description</label>
                     <textarea name="description" rows="4"
                               class="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-3 text-white focus:border-purple-500 outline-none transition">{{ old('description', $partition->description) }}</textarea>
                 </div>
 
-                {{-- FICHIER (Zone critique) --}}
                 <div class="p-4 rounded-lg bg-yellow-500/5 border border-yellow-500/20">
                     <label class="block text-yellow-500 mb-2 text-sm font-bold">Remplacer le fichier (Optionnel)</label>
 
@@ -58,7 +54,6 @@
                     @endif
                 </div>
 
-                {{-- Boutons --}}
                 <div class="flex justify-end gap-4 pt-4">
                     <a href="{{ route('partitions.show', $partition) }}" class="px-6 py-2 rounded-lg text-gray-400 hover:text-white transition">Annuler</a>
                     <button type="submit" class="px-6 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold shadow-lg shadow-purple-600/20 transition">
