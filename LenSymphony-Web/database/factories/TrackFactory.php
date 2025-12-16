@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Arrangement;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,9 @@ class TrackFactory extends Factory
     public function definition(): array
     {
         return [
-            'track_name' => fake()->text(100),
+            'track_name' => fake()->word(),
+
+            'arrangement_id' => Arrangement::factory(),
         ];
     }
 }

@@ -27,14 +27,9 @@ class Arrangement extends Model
     {
         return $this->belongsTo(Partition::class, 'partition_id', 'partition_id');
     }
-    public function tracks() {
-        return $this->belongsToMany(
-            Track::class,
-            'arrangement_track',
-            'arrangement_id',
-            'track_id',
-            'user_id',
-        );
+    public function tracks()
+    {
+        return $this->hasMany(Track::class, 'arrangement_id', 'arrangement_id');
     }
     public function votes()
     {
@@ -60,4 +55,6 @@ class Arrangement extends Model
         return $this->hasMany(Vote::class, 'arrangement_id', 'arrangement_id')
             ->where('is_dislike', true);
     }
+    // Remplacer belongsToMany par hasMany
+
 }

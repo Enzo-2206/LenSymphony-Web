@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('tracks', function (Blueprint $table) {
             $table->string('track_name');
+            $table->foreignId('arrangement_id')->constrained('arrangements', 'arrangement_id')->onDelete('cascade');
             $table->timestamps();
         });
     }
