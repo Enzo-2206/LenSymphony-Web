@@ -45,4 +45,19 @@ class Arrangement extends Model
             'vote_id'
         );
     }
+    public function comments()
+    {
+        return $this->hasMany(Comment::class, 'arrangement_id', 'arrangement_id');
+    }
+    public function likes()
+    {
+        return $this->hasMany(Vote::class, 'arrangement_id', 'arrangement_id')
+            ->where('is_dislike', false);
+    }
+
+    public function dislikes()
+    {
+        return $this->hasMany(Vote::class, 'arrangement_id', 'arrangement_id')
+            ->where('is_dislike', true);
+    }
 }

@@ -61,11 +61,11 @@
                 <h3 class="text-xl text-purple-500 font-bold mb-4">Fichier principal</h3>
 
                 <div>
-                    <label class="font-semibold text-gray-300 text-sm block mb-2">Partition complète (PDF) :</label>
+                    <label class="font-semibold text-gray-300 text-sm block mb-2">Partition complète (XML) :</label>
                     <input
                         type="file"
                         name="score_pdf"
-                        accept=".pdf"
+                        accept=".xml"
                         required
                         class="block w-full text-sm text-gray-400
                             file:mr-4 file:py-2 file:px-4

@@ -4,7 +4,6 @@
 
     <a href="{{ route('partitions.show', $partition) }}" class="block flex-grow">
 
-
         <div class="h-32 bg-gradient-to-br from-purple-900 to-black relative overflow-hidden">
             <div class="absolute inset-0 flex items-center justify-center text-white/10 text-8xl font-serif font-bold select-none group-hover:scale-110 transition duration-700">
                 ♪
