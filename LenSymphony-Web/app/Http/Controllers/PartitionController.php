@@ -31,8 +31,7 @@ class PartitionController extends Controller
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('composer', 'like', "%{$search}%");
+                $q->where('title', 'like', "%{$search}%");
             });
         }
 
@@ -40,9 +39,9 @@ class PartitionController extends Controller
         if ($request->filled('genre')) {
             $query->where('genre', $request->genre);
         }
-        $partitions = Partition::all();
+        $partitions = $query->get();
         $genres = Partition::select('genre')->distinct()->pluck('genre');
-        return view('partitions.index', compact('partitions'));
+        return view('partitions.index', compact('partitions', 'genres'));
     }
 
     /**
