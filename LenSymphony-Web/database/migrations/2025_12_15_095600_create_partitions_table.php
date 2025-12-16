@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('genre', 20);
             $table->string('musicxml_file');
 
-            $table->foreignId('user_id')->constrained('users', 'id')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users', 'user_id')->onDelete('cascade');
 
             $table->timestamps();
         });
