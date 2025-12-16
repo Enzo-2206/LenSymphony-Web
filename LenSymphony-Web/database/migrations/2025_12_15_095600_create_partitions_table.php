@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -18,8 +19,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('genre', 20);
             $table->string('musicxml_file');
-            $table->unsignedBigInteger('user_id');
-            $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
+            $table->foreignIdFor(User::class, 'user_id')->constrained('users','user_id')->onDelete('cascade');
             $table->timestamps();
         });
     }
