@@ -13,15 +13,12 @@ class PartitionController extends Controller
     use AuthorizesRequests;
     public function home()
     {
-        // On récupère les partitions, on compte les arrangements
-        // On trie par celles qui en ont le plus (descending)
-        // On en prend juste 8 pour la vitrine
+
         $partitions = Partition::withCount('arrangements')
             ->orderBy('arrangements_count', 'desc')
             ->take(8)
             ->get();
 
-        // Assurez-vous que votre fichier de vue "Bienvenue" s'appelle bien 'welcome.blade.php' ou 'home.blade.php'
         return view('welcome', compact('partitions'));
     }
     /**
