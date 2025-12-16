@@ -112,11 +112,18 @@ class PartitionController extends Controller
             'musicxml_file' => 'nullable|file|mimes:xml,musicxml,txt|max:10240',
         ]);
         if ($request->hasFile('musicxml_file')) {
-            // Delete the old file so as not to clutter up the server
+
+            if ($partition->arrangements()->count() > 0) {
+                $count = $partition->arrangements()->count();
+                $partition->arrangements()->delete();
+
+                session()->flash('alert.warning', "Attention : Le fichier de partition ayant été modifié, les $count arrangements associés ont été supprimés car ils ne correspondaient plus à l'œuvre.");
+            }
+
             if ($partition->musicxml_file) {
                 Storage::disk('public')->delete($partition->musicxml_file);
             }
-            // Store the new one
+
             $path = $request->file('musicxml_file')->store('partitions', 'public');
             $validated['musicxml_file'] = $path;
         }
@@ -125,7 +132,7 @@ class PartitionController extends Controller
         $partition->update($validated);
 
         return redirect()->route('partitions.show', $partition)
-            ->with('success', 'Partition updated successfully! !');
+            ->with('success', 'Partition mise à jour avec succès.');
     }
 
     /**
